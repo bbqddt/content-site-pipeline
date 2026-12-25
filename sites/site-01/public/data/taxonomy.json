@@ -1,0 +1,23 @@
+{
+  "site": {
+    "name": "Site 01",
+    "tagline": "Free, no-signup public reference",
+    "baseUrl": "https://example.com"
+  },
+  "categories": [
+    {
+      "slug": "reference",
+      "name": "Reference",
+      "description": "Structured public reference entries, free to use without signup."
+    },
+    {
+      "slug": "directory",
+      "name": "Directory",
+      "description": "Structured public listings organized by category and region."
+    }
+  ],
+  "regions": [
+    { "slug": "us", "name": "United States" },
+    { "slug": "global", "name": "Global" }
+  ]
+}

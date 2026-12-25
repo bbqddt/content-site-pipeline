@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-25",
+  "site": "site-01",
+  "capturedAt": "2026-12-25T02:36:18.327Z",
+  "pageCount": 5,
+  "urls": [
+    "https://example.com",
+    "https://example.com/directory",
+    "https://example.com/directory/sample-entry-beta",
+    "https://example.com/reference",
+    "https://example.com/reference/sample-entry-alpha"
+  ],
+  "diff": {
+    "new": [],
+    "removed": []
+  },
+  "metrics": {
+    "visitors": null,
+    "engagementHours": null,
+    "bounceRate": null,
+    "pages": {}
+  },
+  "revenue": {
+    "usd": null,
+    "source": null
+  },
+  "decisions": []
+}

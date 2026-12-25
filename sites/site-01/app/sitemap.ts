@@ -1,0 +1,22 @@
+import { getTaxonomy, getItems, itemUrl } from "@/lib/data";
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const { site, categories } = getTaxonomy();
+  const items = getItems();
+  const base = site.baseUrl.replace(/\/$/, "");
+
+  const pages: MetadataRoute.Sitemap = [
+    { url: base, lastModified: new Date() },
+    ...categories.map((c) => ({
+      url: `${base}/${c.slug}`,
+      lastModified: new Date(),
+    })),
+    ...items.map((i) => ({
+      url: `${base}${itemUrl(i)}`,
+      lastModified: new Date(i.updatedAt),
+    })),
+  ];
+
+  return pages;
+}

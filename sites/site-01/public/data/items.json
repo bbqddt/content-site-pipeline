@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "sample-entry-alpha",
+    "category": "reference",
+    "region": "global",
+    "title": "Sample entry Alpha (replace with real data)",
+    "summary": "This is a placeholder entry used to verify the taxonomy, routing and snapshot pipeline. Replace every item in this file with sourced public data.",
+    "sourceName": "Example Source",
+    "sourceUrl": "https://example.com/source-alpha",
+    "updatedAt": "2026-12-25",
+    "tags": ["sample"],
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Replace this section with facts structured from the original public source. Keep every claim traceable to the source URL."
+      },
+      {
+        "heading": "Details",
+        "body": "Cross-cut details by region and category so each combination produces its own indexable page."
+      }
+    ]
+  },
+  {
+    "slug": "sample-entry-beta",
+    "category": "directory",
+    "region": "us",
+    "title": "Sample entry Beta (replace with real data)",
+    "summary": "Second placeholder entry for listing-style pages.",
+    "sourceName": "Example Source",
+    "sourceUrl": "https://example.com/source-beta",
+    "updatedAt": "2026-12-25",
+    "tags": ["sample"],
+    "sections": [
+      {
+        "heading": "Overview",
+        "body": "Listing entries should carry name, official reference, and source link only. Do not add regulated advice."
+      }
+    ]
+  }
+]

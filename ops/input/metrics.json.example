@@ -1,0 +1,12 @@
+{
+  "visitors": null,
+  "engagementHours": null,
+  "bounceRate": null,
+  "pages": {
+    "/reference/sample-entry-alpha": {
+      "visitors": null,
+      "engagementSeconds": null,
+      "bounceRate": null
+    }
+  }
+}
