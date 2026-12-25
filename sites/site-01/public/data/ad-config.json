@@ -1,0 +1,7 @@
+{
+  "adNetwork": null,
+  "adClient": null,
+  "adSlot": null,
+  "analyticsId": null,
+  "note": "广告平台与 GA 账号通过后，把 client/slot/analyticsId 填这里；为空时页面不渲染任何广告或统计脚本。"
+}

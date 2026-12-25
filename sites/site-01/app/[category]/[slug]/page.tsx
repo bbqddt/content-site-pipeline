@@ -6,6 +6,8 @@ import {
   getTaxonomy,
   itemUrl,
 } from "@/lib/data";
+import AdSlot from "@/components/AdSlot";
+import { getAdConfig } from "@/lib/ad-config";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -37,6 +39,7 @@ export default async function EntryPage({
   const category = categories.find((c) => c.slug === item.category);
   const region = regions.find((r) => r.name === item.region);
   const base = site.baseUrl.replace(/\/$/, "");
+  const ad = getAdConfig();
 
   const ld = {
     "@context": "https://schema.org",
@@ -71,6 +74,8 @@ export default async function EntryPage({
           <p>{s.body}</p>
         </section>
       ))}
+
+      <AdSlot adClient={ad.adClient} adSlot={ad.adSlot} />
 
       <p className="meta">
         Source:{" "}

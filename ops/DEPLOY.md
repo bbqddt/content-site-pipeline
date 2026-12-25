@@ -21,7 +21,7 @@
 3. 其余同路径 A 的 GSC / sitemap 步骤。
 
 ## 广告与指标（需要账号凭证）
-- 广告：先申请 AdSense；难过审时先用 Adsterra 兜底，流量起来再换回 AdSense。广告位代码待接入到布局组件。
+- 广告：先申请 AdSense；难过审时先用 Adsterra 兜底，流量起来再换回 AdSense。通过后把 client/slot 填进 `sites/site-01/public/data/ad-config.json`，并在 `<head>` 接入对应广告脚本；未配置时页面不渲染广告位。
 - 指标：接 GA 或 Vercel Analytics，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；再挂 cron 每天跑 `ops/daily-snapshot.sh`。
 
 ## 仍被账号/凭证卡住的环节（云端无法自主完成）
