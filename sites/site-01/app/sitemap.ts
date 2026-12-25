@@ -1,6 +1,8 @@
 import { getTaxonomy, getItems, itemUrl } from "@/lib/data";
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const { site, categories, regions } = getTaxonomy();
   const items = getItems();

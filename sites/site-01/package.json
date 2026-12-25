@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:export": "NEXT_EXPORT=1 next build",
     "start": "next start",
     "lint": "next lint",
     "ingest": "node ingest/build-items.mjs",

@@ -1,8 +1,8 @@
 # 部署与上线 Runbook
 
 ## 当前状态
-- 生产构建通过，Next standalone 包在本机（云主机）端到端验证：首页 200、条目页 JSON-LD 正常、CSS/静态资源 200。
-- 站点当前**未公网可达**：云主机内网地址（169.254.x），没有为新站预配域名或隧道；平台 caddy 为系统托管，不改其配置。
+- 生产构建通过，Next standalone 包在本机（云主机）端到端验证：首页 200、条目页 JSON-LD 正常、CSS/静态资源 200；纯静态导出 `out/` 2760 个 HTML 页验证通过。
+- 稳定托管未落地：云主机内网地址（169.254.x），没有为新站预配域名；当前只有 pinggy 临时隧道预览（见下），网址约 60 分钟过期、重启即变。
 
 ## 上线前必须改的配置
 1. `sites/site-01/public/data/taxonomy.json` 里 `site.baseUrl` 换成真实域名（现在是 `https://example.com`）；sitemap、robots、JSON-LD 都读这个值。
@@ -25,6 +25,12 @@
 2. 在反向代理 / 隧道后暴露公网，配 SSL 证书。
 3. 其余同路径 A 的 GSC / sitemap 步骤。
 
+## 路径 C：纯静态导出（GitHub Pages / Netlify / Cloudflare Pages / 任意静态空间）
+1. `npm run build:export`：产出 `out/` 纯静态包（HTML/JS/data/robots.txt/sitemap.xml，无需 Node 运行时）。
+2. 把 `out/` 目录整体拖到静态托管即可；仓库根推到 Git 后在 Pages 设输出目录为 `out`。
+3. 导出前先改 `baseUrl`（见上线前配置），否则 sitemap/robots 里仍是 example.com。
+4. 其余同路径 A 的 GSC / sitemap 步骤。
+
 ## 广告与指标（需要账号凭证）
 - 广告：先申请 AdSense；难过审时先用 Adsterra 兜底，流量起来再换回 AdSense。通过后把 client/slot 填进 `sites/site-01/public/data/ad-config.json`，并在 `<head>` 接入对应广告脚本；未配置时页面不渲染广告位。
 - 指标：接 GA 或 Vercel Analytics，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；再挂 cron 每天跑 `ops/daily-snapshot.sh`。
@@ -38,5 +44,6 @@
 ## 常用命令（sites/site-01 下）
 - `npm run ingest`：重新抓取开放数据。
 - `npm run enrich`：确定性正文扩充。
-- `npm run build`：生产构建（含 postbuild 静态拷贝）。
+- `npm run build`：生产构建（standalone，含 postbuild 静态拷贝）。
+- `npm run build:export`：纯静态导出到 `out/`（供路径 C）。
 - `./serve.sh`：本机跑 standalone 生产包。
