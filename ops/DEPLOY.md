@@ -38,14 +38,15 @@
 ## 广告与指标（代码侧已接好，缺审核通过后的 ID）
 - 登录 Google 账号：`bbqddt2@gmail.com`（本机 Chrome 已登录）。
 - 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
-- **AdSense（2026-12-25 验证代码已上线）**：publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；旧绑定站 `bbqddt.eu.org` 仍需恢复 DNS。为走 GitHub Pages 可审入口，`ad-config.json` 已临时设为 `adNetwork=adsense`、`adClient=ca-pub-...`、`adSlot=null`，全站输出 Auto ads loader；广告单元 ID 待审核通过后回填。根用户页 `ops/root-pages/` 已发布到 `https://bbqddt.github.io/`，提供根 `/ads.txt`、`/robots.txt` 和内容站入口。
-- **GA4（2026-12-25 已打通并上线）**：建号「内容站矩阵」/ 媒体资源「内容站主站」（USD、求职与教育、目标=流量+互动），网站数据流 `content-site-pipeline` 绑定 `bbqddt.github.io`，衡量 ID **`G-ZX3J20W9GF`**；开通向导另生成 GTM 容器 `GTM-THGGW4MN`（暂不接入，直接用 gtag）。`ad-config.json.analyticsId` 已填，提交 `3d027ed`，`deploy-pages.sh` 发布到 `gh-pages`（部署提交 `7bd44ad`）；线上首页与 `/data/ad-config.json` 均返回该 ID，页面输出 `googletagmanager.com/gtag/js?id=G-ZX3J20W9GF`；2026-12-25 后续已加 AdSense 验证 loader 与 ads.txt，gh-pages 部署提交 `81146bc`。
+- **AdSense（2026-12-25 验证代码已上线）**：publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；旧绑定站 `bbqddt.eu.org` 仍需恢复 DNS。为走 GitHub Pages 可审入口，`ad-config.json` 已临时设为 `adNetwork=adsense`、`adClient=ca-pub-...`、`adSlot=null`，全站输出 Auto ads loader；广告单元 ID 待审核通过后回填。根用户页 `ops/root-pages/` 已发布到 `https://bbqddt.github.io/`，提供根 `/ads.txt`、`/robots.txt` 和内容站入口。2026-12-25 17:03 左右 AdSense 已添加 `bbqddt.github.io`、代码所有权验证通过并点击「申请审核」，按钮状态变为「已请求审核」；列表 ads.txt 状态可能延迟显示「未找到」，以公网 `/ads.txt` 200 为准。
+- **GA4（2026-12-25 已打通并上线）**：建号「内容站矩阵」/ 媒体资源「内容站主站」（USD、求职与教育、目标=流量+互动），网站数据流 `content-site-pipeline` 绑定 `bbqddt.github.io`，衡量 ID **`G-ZX3J20W9GF`**；开通向导另生成 GTM 容器 `GTM-THGGW4MN`（暂不接入，直接用 gtag）。`ad-config.json.analyticsId` 已填，提交 `3d027ed`，`deploy-pages.sh` 发布到 `gh-pages`（部署提交 `7bd44ad`）；线上首页与 `/data/ad-config.json` 均返回该 ID，页面输出 `googletagmanager.com/gtag/js?id=G-ZX3J20W9GF`；2026-12-25 后续已加 AdSense 验证 loader、ads.txt 与 GSC HTML 验证文件，gh-pages 部署提交依次为 `81146bc`、`7113535`。
 - **本机代理备注**：为绕过 v2rayN `geosite:category-ads-all -> block` 对 analytics 的拦截，曾临时切到 V3-全局 Global（DB id `5688233319167186019`）；GA 完成后已于 2026-12-25 16:22 切回 **V3-绕过大陆 Whitelist（DB id `4637122663025844842`）**，实测 google.com 200、analytics.google.com 重新被规则拦截（GA 已建完，不影响线上 gtag 上报）。原 DB 备份在本机 `F:\详长\v2rayN-With-Core\v2rayN-With-Core\guiConfigs\guiNDB.db.bak-20261225`。
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
+- **Google Search Console（2026-12-25 已验证并提交 sitemap）**：URL 前缀资源 `https://bbqddt.github.io/content-site-pipeline/` 用 HTML 文件 `google9f93936dfc837bbf.html` 验证通过；已提交 `sitemap.xml`，GSC 弹窗确认「已成功提交站点地图」。验证文件必须保留在 `sites/site-01/public/`。
 
 ## 仍被账号/凭证卡住的环节
-- AdSense：收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。旧站 `bbqddt.eu.org` 状态=**需要审核**、ads.txt=未找到，且 2026-12-25 Google DoH 实测 NXDOMAIN（eu.org 无 A/NS 委派），需恢复域名委派/托管后才能验证。GitHub 备选链路已就绪：`https://bbqddt.github.io/ads.txt` 与项目站各页 adsbygoogle 代码均 200，下一步在 AdSense 添加/验证 `bbqddt.github.io` 并提交审核。审核通过生成广告单元后回填 `adSlot`；若审核/付款弹手机短信，需账号本人接管。
+- AdSense：收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。`bbqddt.github.io` 已完成代码验证并提交审核，后续只需等审核结果、观察 ads.txt 抓取状态；审核通过并创建广告单元后回填 `adSlot`。旧站 `bbqddt.eu.org` 仍为 NXDOMAIN（eu.org 无 A/NS 委派），如需保留该域名需先恢复 DNS/托管；若审核、身份验证或付款弹手机短信，需账号本人接管。
 - 自定义域名注册 / DNS（Pages 默认 `*.github.io` 已可用）。
 
 ## 常用命令（sites/site-01 下）
