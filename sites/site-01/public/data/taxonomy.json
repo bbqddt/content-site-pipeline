@@ -6,18 +6,27 @@
   },
   "categories": [
     {
-      "slug": "reference",
-      "name": "Reference",
-      "description": "Structured public reference entries, free to use without signup."
-    },
-    {
-      "slug": "directory",
-      "name": "Directory",
-      "description": "Structured public listings organized by category and region."
+      "slug": "university",
+      "name": "University",
+      "description": "Public reference entries in the university category."
     }
   ],
   "regions": [
-    { "slug": "us", "name": "United States" },
-    { "slug": "global", "name": "Global" }
+    {
+      "slug": "united-states",
+      "name": "United States"
+    },
+    {
+      "slug": "canada",
+      "name": "Canada"
+    },
+    {
+      "slug": "united-kingdom",
+      "name": "United Kingdom"
+    },
+    {
+      "slug": "australia",
+      "name": "Australia"
+    }
   ]
 }

@@ -2,16 +2,17 @@ import Link from "next/link";
 import { getTaxonomy, getItems, itemUrl } from "@/lib/data";
 
 export default function HomePage() {
-  const { categories, site } = getTaxonomy();
+  const { categories, regions, site } = getTaxonomy();
   const items = getItems();
 
   return (
     <>
       <h1>{site.name}</h1>
       <p className="meta">
-        {categories.length} categories · {items.length} indexed entries
+        {categories.length} categories · {regions.length} regions · {items.length} indexed entries
       </p>
 
+      <h2>Categories</h2>
       <div className="grid">
         {categories.map((c) => (
           <Link key={c.slug} href={`/${c.slug}`} className="card">
@@ -21,9 +22,19 @@ export default function HomePage() {
         ))}
       </div>
 
+      <h2 style={{ marginTop: 32 }}>Regions</h2>
+      <div className="grid">
+        {regions.map((r) => (
+          <Link key={r.slug} href={`/regions/${r.slug}`} className="card">
+            <h2>{r.name}</h2>
+            <p>Browse entries in {r.name}.</p>
+          </Link>
+        ))}
+      </div>
+
       <h2 style={{ marginTop: 32 }}>Latest entries</h2>
       <ul className="entry-list">
-        {items.map((item) => (
+        {items.slice(0, 20).map((item) => (
           <li key={item.slug}>
             <Link href={itemUrl(item)}>
               <h2>{item.title}</h2>

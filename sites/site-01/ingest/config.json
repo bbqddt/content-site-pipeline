@@ -1,0 +1,8 @@
+{
+  "source": "universities",
+  "countries": ["United States", "Canada", "United Kingdom", "Australia"],
+  "perCountryCap": 3000,
+  "sourceName": "Universities Open Data (hipolabs)",
+  "sourceApi": "http://universities.hipolabs.com/",
+  "category": "university"
+}

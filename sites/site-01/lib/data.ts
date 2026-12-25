@@ -53,6 +53,14 @@ export function getItemsByCategory(category: string): Item[] {
   return getItems().filter((i) => i.category === category);
 }
 
+export function getItemsByRegion(region: string): Item[] {
+  return getItems().filter((i) => i.region === region);
+}
+
+export function getRegionBySlug(slug: string) {
+  return getTaxonomy().regions.find((r) => r.slug === slug);
+}
+
 export function getItem(slug: string): Item | undefined {
   return getItems().find((i) => i.slug === slug);
 }
