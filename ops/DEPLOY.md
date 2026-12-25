@@ -35,14 +35,17 @@
 4. 换域名时改 `baseUrl` 与 `next.config.mjs` 里的 `basePath`，重新跑部署脚本。
 5. 其余同路径 A 的 GSC / sitemap 步骤。
 
-## 广告与指标（需要账号凭证）
-- 广告：先申请 AdSense；难过审时先用 Adsterra 兜底，流量起来再换回 AdSense。通过后把 client/slot 填进 `sites/site-01/public/data/ad-config.json`，并在 `<head>` 接入对应广告脚本；未配置时页面不渲染广告位。
-- 指标：接 GA 或 Vercel Analytics，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；再挂 cron 每天跑 `ops/daily-snapshot.sh`。
+## 广告与指标（代码侧已接好，缺账号/ID）
+- 登录 Google 账号：`bbqddt2@gmail.com`（本机 Chrome 已登录；该账号历史里还没有 GA / AdSense）。
+- 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
+- GA4：在 analytics.google.com 新建资源 + 网站数据流，拿到 `G-XXXXXXXXXX`，填到 `ad-config.json` 的 `analyticsId`；`gtag.js` 自动注入。
+- AdSense：adsense.google.com 提交本站审核，通过后把 `adNetwork` 设 `adsense`、`adClient` 填 `ca-pub-xxxx`，`adSlot` 填广告位 ID；AdSense 脚本与 `AdSlot` 自动渲染。
+- Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
+- 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 
 ## 仍被账号/凭证卡住的环节
+- GA4 资源创建、AdSense / Adsterra 站点审核：需在已登录浏览器里点选提交，云端与受控浏览器无法复用本机 Chrome 会话。
 - 自定义域名注册 / DNS（Pages 默认 `*.github.io` 已可用）。
-- AdSense / Adsterra 账号与站点审核。
-- GA 属性创建与埋点。
 
 ## 常用命令（sites/site-01 下）
 - `npm run ingest`：重新抓取开放数据。

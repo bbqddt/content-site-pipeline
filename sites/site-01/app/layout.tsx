@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTaxonomy } from "@/lib/data";
+import HeadScripts from "@/components/HeadScripts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const { site } = getTaxonomy();
   return (
     <html lang="en">
+      <HeadScripts />
       <body>
         <header className="site-header">
           <Link href="/" className="brand">
