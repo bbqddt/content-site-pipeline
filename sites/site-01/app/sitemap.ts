@@ -9,7 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.baseUrl.replace(/\/$/, "");
 
   const pages: MetadataRoute.Sitemap = [
-    { url: base, lastModified: new Date() },
+    { url: `${base}/`, lastModified: new Date() },
+    ...["/about", "/privacy", "/contact"].map((path) => ({
+      url: `${base}${path}`,
+      lastModified: new Date(),
+    })),
     ...categories.map((c) => ({
       url: `${base}/${c.slug}`,
       lastModified: new Date(),

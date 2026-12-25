@@ -1,9 +1,25 @@
 import Link from "next/link";
 import { getTaxonomy, getCategory, getItemsByCategory, itemUrl } from "@/lib/data";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
 export function generateStaticParams() {
   return getTaxonomy().categories.map((c) => ({ category: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category: slug } = await params;
+  const category = getCategory(slug);
+  if (!category) return {};
+  return {
+    title: category.name,
+    description: category.description,
+    alternates: { canonical: `/${category.slug}` },
+  };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

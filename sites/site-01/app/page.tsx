@@ -8,8 +8,14 @@ export default function HomePage() {
   return (
     <>
       <h1>{site.name}</h1>
+      <p>{site.tagline}</p>
       <p className="meta">
         {categories.length} categories · {regions.length} regions · {items.length} indexed entries
+      </p>
+      <p>
+        Browse public university records by destination country. Each entry
+        keeps a link to the institution&apos;s official website so you can check
+        current admissions, programs, and contact details directly.
       </p>
 
       <h2>Categories</h2>

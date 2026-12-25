@@ -23,7 +23,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getItem(slug);
   if (!item) return {};
-  return { title: item.title, description: item.summary };
+  return {
+    title: item.title,
+    description: item.summary,
+    alternates: { canonical: itemUrl(item) },
+  };
 }
 
 export default async function EntryPage({

@@ -4,13 +4,22 @@ import { getTaxonomy } from "@/lib/data";
 import HeadScripts from "@/components/HeadScripts";
 import "./globals.css";
 
+const { site } = getTaxonomy();
+
 export const metadata: Metadata = {
-  title: { default: getTaxonomy().site.name, template: `%s | ${getTaxonomy().site.name}` },
-  description: getTaxonomy().site.tagline,
+  metadataBase: new URL(site.baseUrl),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.tagline,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: site.name,
+    description: site.tagline,
+    url: site.baseUrl,
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const { site } = getTaxonomy();
   return (
     <html lang="en">
       <HeadScripts />
@@ -22,7 +31,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span className="tagline">{site.tagline}</span>
         </header>
         <main className="container">{children}</main>
-        <footer className="site-footer">Free public reference · No signup required</footer>
+        <footer className="site-footer">
+          <nav className="footer-nav" aria-label="Site pages">
+            <Link href="/about">About</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/contact">Contact</Link>
+          </nav>
+          <p>Free public reference · No signup required</p>
+        </footer>
       </body>
     </html>
   );

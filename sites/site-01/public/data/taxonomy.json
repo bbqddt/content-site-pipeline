@@ -1,14 +1,14 @@
 {
   "site": {
-    "name": "Site 01",
-    "tagline": "Free, no-signup public reference",
+    "name": "Global University Directory",
+    "tagline": "Free public directory of universities in the United States, Canada, United Kingdom, and Australia.",
     "baseUrl": "https://bbqddt.github.io/content-site-pipeline"
   },
   "categories": [
     {
       "slug": "university",
       "name": "University",
-      "description": "Public reference entries in the university category."
+      "description": "Browse university entries grouped by destination country, with links to each institution's official website."
     }
   ],
   "regions": [
