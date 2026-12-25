@@ -15,6 +15,11 @@
 4. 部署后在 Vercel 绑定自定义域名，配好 DNS。
 5. 提交 Google Search Console，验证域名，提交 `sitemap.xml`；配 Bing IndexNow。
 
+## 公网预览隧道（2026-12-25 实测）
+- **可用：pinggy**（SSH，免账号）：`ssh -p 443 -R0:127.0.0.1:3111 a.pinggy.io`，首页/类目/地区/条目/sitemap 全部 200。一键脚本 `ops/preview-start.sh`。
+- 不可用：cloudflared 临时隧道 provisioning 503；serveo 隧道仅根路径 200，子路径 503（upstream reset）。
+- 限制：免费 pinggy 隧道约 60 分钟过期，重启后网址随机变化，不能当正式地址；`preview-url.txt` 记录当前一次分配的网址。
+
 ## 路径 B：云主机自托管
 1. `npm run build` 后用 `serve.sh`（standalone，端口 `PORT` 可覆盖）启动。
 2. 在反向代理 / 隧道后暴露公网，配 SSL 证书。
