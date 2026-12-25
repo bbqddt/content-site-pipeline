@@ -40,6 +40,7 @@
 - 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
 - **AdSense（2026-12-25 后台已进）**：账号已存在，公开 publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；既有绑定站 `bbqddt.eu.org`。账号此前因不活动被停用，已点「重新启用账号」，收款资料已在档；仍待手机验证 + 站点审核。通过后：`adNetwork=adsense`、`adClient=ca-pub-1032269269769807`、`adSlot`=广告位 ID，AdSense 脚本与 `AdSlot` 自动渲染。
 - **GA4**：后台 `analytics.google.com` 在本机被 v2rayN 路由规则 `geosite:category-ads-all -> block` 黑洞（当前生效=V3-绕过大陆 Whitelist，DB id 4637122663025844842）；`adsense.google.com`、`adsterra.com`、`accounts.google.com` 走代理正常。Unblock 后在 GA4 新建资源 + 网站数据流，拿 `G-XXXXXXXXXX` 填 `analyticsId`，`gtag.js` 自动注入。
+- **2026-12-25 15:30 中断记录**：为放开 analytics 先备份了本机 `guiNDB.db.bak-20261225`（v2rayN 目录 guiConfigs 下）；关闭 v2rayN 后本机代理/桌面 agent 掉线，**路由规则尚未写入磁盘**，DB 仍是原 Whitelist 配置。PC 重连后：先重启 v2rayN 恢复代理，再在 Whitelist 规则最顶部加 `domain:analytics.google.com -> proxy`（或路由切到 V3-全局 Global，DB id 5688233319167186019），随后建 GA4 资源拿 G- ID。
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 
