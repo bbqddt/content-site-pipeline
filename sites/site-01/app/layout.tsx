@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTaxonomy } from "@/lib/data";
 import "./globals.css";
 
@@ -13,9 +14,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <header className="site-header">
-          <a href="/" className="brand">
+          <Link href="/" className="brand">
             {site.name}
-          </a>
+          </Link>
           <span className="tagline">{site.tagline}</span>
         </header>
         <main className="container">{children}</main>
