@@ -39,14 +39,13 @@
 - 登录 Google 账号：`bbqddt2@gmail.com`（本机 Chrome 已登录）。
 - 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
 - **AdSense（2026-12-25 后台已进）**：账号已存在，公开 publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；既有绑定站 `bbqddt.eu.org`。账号此前因不活动被停用，已点「重新启用账号」，收款资料已在档；仍待手机验证 + 站点审核。通过后：`adNetwork=adsense`、`adClient=ca-pub-1032269269769807`、`adSlot`=广告位 ID，AdSense 脚本与 `AdSlot` 自动渲染。
-- **GA4**：后台 `analytics.google.com` 在本机被 v2rayN 路由规则 `geosite:category-ads-all -> block` 黑洞（当前生效=V3-绕过大陆 Whitelist，DB id 4637122663025844842）；`adsense.google.com`、`adsterra.com`、`accounts.google.com` 走代理正常。Unblock 后在 GA4 新建资源 + 网站数据流，拿 `G-XXXXXXXXXX` 填 `analyticsId`，`gtag.js` 自动注入。
-- **2026-12-25 15:30 中断记录**：为放开 analytics 先备份了本机 `guiNDB.db.bak-20261225`（v2rayN 目录 guiConfigs 下）；关闭 v2rayN 后本机代理/桌面 agent 掉线，**路由规则尚未写入磁盘**，DB 仍是原 Whitelist 配置。PC 重连后：先重启 v2rayN 恢复代理，再在 Whitelist 规则最顶部加 `domain:analytics.google.com -> proxy`（或路由切到 V3-全局 Global，DB id 5688233319167186019），随后建 GA4 资源拿 G- ID。
+- **GA4（2026-12-25 已打通并上线）**：建号「内容站矩阵」/ 媒体资源「内容站主站」（USD、求职与教育、目标=流量+互动），网站数据流 `content-site-pipeline` 绑定 `bbqddt.github.io`，衡量 ID **`G-ZX3J20W9GF`**；开通向导另生成 GTM 容器 `GTM-THGGW4MN`（暂不接入，直接用 gtag）。`ad-config.json.analyticsId` 已填，提交 `3d027ed`，`deploy-pages.sh` 发布到 `gh-pages`（部署提交 `7bd44ad`）；线上首页与 `/data/ad-config.json` 均已返回该 ID，页面输出 `googletagmanager.com/gtag/js?id=G-ZX3J20W9GF`，广告字段仍为 null、无 adsbygoogle。
+- **本机代理备注**：为绕过 v2rayN `geosite:category-ads-all -> block` 对 analytics 的拦截，桌面 UI 已把活动路由从 V3-绕过大陆 Whitelist（DB id `4637122663025844842`）切到 **V3-全局 Global（DB id `5688233319167186019`）**；原 DB 备份在本机 `F:\详长\v2rayN-With-Core\v2rayN-With-Core\guiConfigs\guiNDB.db.bak-20261225`。GA 完成后如需恢复国内直连分流，在 v2rayN 底部路由下拉切回「V3-绕过大陆(Whitelist)」即可，无需改库。
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 
 ## 仍被账号/凭证卡住的环节
-- GA4 资源创建：先在本机把 `analytics.google.com` 从广告拦截规则放开（切到 V3-全局 Global 路由，DB id 5688233319167186019，或在 Whitelist 规则顶部加 `domain:analytics.google.com -> proxy`），再建资源拿 G- ID。
-- AdSense：手机验证 + 站点审核为人工/审核闸门，通过后才有广告位 ID；github.io 子域是否被受理需以审核为准，既有可审站点是 `bbqddt.eu.org`。
+- AdSense：账号重新启用申请已提交，剩手机验证 + 站点审核闸门（短信验证码只能账号本人完成）；通过后才有广告位 ID，再回填 `adNetwork/adClient/adSlot` 并跑 `deploy-pages.sh`。github.io 子路径是否被受理以审核为准，既有可审站点是 `bbqddt.eu.org`；若 Pages 子域被拒，再评估挂自定义域名或把审核落到 `bbqddt.eu.org`。
 - 自定义域名注册 / DNS（Pages 默认 `*.github.io` 已可用）。
 
 ## 常用命令（sites/site-01 下）
