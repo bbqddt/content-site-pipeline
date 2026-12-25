@@ -23,7 +23,7 @@ git config user.email "wen@local"
 git config user.name "wen-shao"
 git add -A
 git commit -q -m "deploy: static export"
-echo "[deploy] 推送 gh-pages..."
-git push "https://bbqddt:${TOKEN}@github.com/${REPO}.git" gh-pages
+echo "[deploy] 推送 gh-pages（纯部署分支，强制覆盖）..."
+git push --force "https://bbqddt:${TOKEN}@github.com/${REPO}.git" gh-pages
 
 echo "[deploy] 完成：https://bbqddt.github.io/content-site-pipeline/"
