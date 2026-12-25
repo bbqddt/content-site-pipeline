@@ -2,6 +2,6 @@
   "adNetwork": null,
   "adClient": null,
   "adSlot": null,
-  "analyticsId": null,
-  "note": "AdSense 账号已有公开 ID（2026-12-25 后台核实）：pub-1032269269769807，即 ca-pub-1032269269769807；既有绑定站 bbqddt.eu.org。账号因不活动被停用，已点重新启用，收款资料已在档；待手机验证 + 站点审核通过后，把 adNetwork 设 adsense、adClient 填 ca-pub-1032269269769807、adSlot 填广告位 ID。GA4 拿到 G- 后填 analyticsId。空配置时页面不渲染任何广告或统计脚本。"
+  "analyticsId": "G-ZX3J20W9GF",
+  "note": "AdSense 账号已有公开 ID（2026-12-25 后台核实）：pub-1032269269769807，即 ca-pub-1032269269769807；既有绑定站 bbqddt.eu.org。账号因不活动被停用，已点重新启用，收款资料已在档；待手机验证 + 站点审核通过后，把 adNetwork 设 adsense、adClient 填 ca-pub-1032269269769807、adSlot 填广告位 ID。GA4 已于 2026-12-25 建号：账号「内容站矩阵」、媒体资源「内容站主站」（USD/求职与教育/流量+互动），网站数据流 content-site-pipeline 绑定 bbqddt.github.io，衡量 ID G-ZX3J20W9GF（analyticsId 已填，构建后全站输出 gtag）；开通向导另生成 GTM 容器 GTM-THGGW4MN，暂不接入。广告位 ID 仍待 AdSense 站点审核通过后回填；adNetwork/adClient/adSlot 在拿到可用广告位前保持 null，不加载广告脚本。"
 }
