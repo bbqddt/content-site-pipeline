@@ -35,16 +35,17 @@
 4. 换域名时改 `baseUrl` 与 `next.config.mjs` 里的 `basePath`，重新跑部署脚本。
 5. 其余同路径 A 的 GSC / sitemap 步骤。
 
-## 广告与指标（代码侧已接好，缺账号/ID）
-- 登录 Google 账号：`bbqddt2@gmail.com`（本机 Chrome 已登录；该账号历史里还没有 GA / AdSense）。
+## 广告与指标（代码侧已接好，缺审核通过后的 ID）
+- 登录 Google 账号：`bbqddt2@gmail.com`（本机 Chrome 已登录）。
 - 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
-- GA4：在 analytics.google.com 新建资源 + 网站数据流，拿到 `G-XXXXXXXXXX`，填到 `ad-config.json` 的 `analyticsId`；`gtag.js` 自动注入。
-- AdSense：adsense.google.com 提交本站审核，通过后把 `adNetwork` 设 `adsense`、`adClient` 填 `ca-pub-xxxx`，`adSlot` 填广告位 ID；AdSense 脚本与 `AdSlot` 自动渲染。
+- **AdSense（2026-12-25 后台已进）**：账号已存在，公开 publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；既有绑定站 `bbqddt.eu.org`。账号此前因不活动被停用，已点「重新启用账号」，收款资料已在档；仍待手机验证 + 站点审核。通过后：`adNetwork=adsense`、`adClient=ca-pub-1032269269769807`、`adSlot`=广告位 ID，AdSense 脚本与 `AdSlot` 自动渲染。
+- **GA4**：后台 `analytics.google.com` 在本机被 v2rayN 路由规则 `geosite:category-ads-all -> block` 黑洞（当前生效=V3-绕过大陆 Whitelist，DB id 4637122663025844842）；`adsense.google.com`、`adsterra.com`、`accounts.google.com` 走代理正常。Unblock 后在 GA4 新建资源 + 网站数据流，拿 `G-XXXXXXXXXX` 填 `analyticsId`，`gtag.js` 自动注入。
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 
 ## 仍被账号/凭证卡住的环节
-- GA4 资源创建、AdSense / Adsterra 站点审核：需在已登录浏览器里点选提交，云端与受控浏览器无法复用本机 Chrome 会话。
+- GA4 资源创建：先在本机把 `analytics.google.com` 从广告拦截规则放开（切到 V3-全局 Global 路由，DB id 5688233319167186019，或在 Whitelist 规则顶部加 `domain:analytics.google.com -> proxy`），再建资源拿 G- ID。
+- AdSense：手机验证 + 站点审核为人工/审核闸门，通过后才有广告位 ID；github.io 子域是否被受理需以审核为准，既有可审站点是 `bbqddt.eu.org`。
 - 自定义域名注册 / DNS（Pages 默认 `*.github.io` 已可用）。
 
 ## 常用命令（sites/site-01 下）

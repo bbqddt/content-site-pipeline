@@ -3,5 +3,5 @@
   "adClient": null,
   "adSlot": null,
   "analyticsId": null,
-  "note": "广告平台与 GA 账号通过后，把 client/slot/analyticsId 填这里；为空时页面不渲染任何广告或统计脚本。"
+  "note": "AdSense 账号已有公开 ID（2026-12-25 后台核实）：pub-1032269269769807，即 ca-pub-1032269269769807；既有绑定站 bbqddt.eu.org。账号因不活动被停用，已点重新启用，收款资料已在档；待手机验证 + 站点审核通过后，把 adNetwork 设 adsense、adClient 填 ca-pub-1032269269769807、adSlot 填广告位 ID。GA4 拿到 G- 后填 analyticsId。空配置时页面不渲染任何广告或统计脚本。"
 }
