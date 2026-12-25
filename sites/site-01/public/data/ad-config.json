@@ -1,7 +1,7 @@
 {
-  "adNetwork": null,
-  "adClient": null,
+  "adNetwork": "adsense",
+  "adClient": "ca-pub-1032269269769807",
   "adSlot": null,
   "analyticsId": "G-ZX3J20W9GF",
-  "note": "AdSense 账号已有公开 ID（2026-12-25 后台核实）：pub-1032269269769807，即 ca-pub-1032269269769807；既有绑定站 bbqddt.eu.org。账号因不活动被停用，已点重新启用，收款资料已在档；待手机验证 + 站点审核通过后，把 adNetwork 设 adsense、adClient 填 ca-pub-1032269269769807、adSlot 填广告位 ID。GA4 已于 2026-12-25 建号：账号「内容站矩阵」、媒体资源「内容站主站」（USD/求职与教育/流量+互动），网站数据流 content-site-pipeline 绑定 bbqddt.github.io，衡量 ID G-ZX3J20W9GF（analyticsId 已填，构建后全站输出 gtag）；开通向导另生成 GTM 容器 GTM-THGGW4MN，暂不接入。广告位 ID 仍待 AdSense 站点审核通过后回填；adNetwork/adClient/adSlot 在拿到可用广告位前保持 null，不加载广告脚本。"
+  "note": "2026-12-25 为提交 GitHub Pages 站点验证，先启用 AdSense Auto ads loader：adNetwork=adsense、adClient=ca-pub-1032269269769807；adSlot 仍为 null，待站点审核通过并创建广告单元后回填。根用户页 https://bbqddt.github.io/ 提供 /ads.txt 与入口，项目站 https://bbqddt.github.io/content-site-pipeline/ 所有页面输出同一验证脚本和 GA4。旧站 bbqddt.eu.org 仍为 NXDOMAIN、AdSense 状态需要审核。GA4：账号「内容站矩阵」、媒体资源「内容站主站」、数据流 content-site-pipeline，衡量 ID G-ZX3J20W9GF；GTM 容器 GTM-THGGW4MN 暂不接入。"
 }
