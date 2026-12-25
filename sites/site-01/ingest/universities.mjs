@@ -30,7 +30,7 @@ export function normalize(raw, country, today, sourceName, sourceApi, category) 
 
   const sections = [
     {
-      heading: "Overview",
+      heading: "Location",
       body: `Country: ${country}.${province ? ` Province/State: ${province}.` : ""} Country code: ${raw.alpha_two_code || "n/a"}.`,
     },
   ];

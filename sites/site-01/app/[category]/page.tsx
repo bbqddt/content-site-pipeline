@@ -12,13 +12,27 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!category) notFound();
 
   const items = getItemsByCategory(slug);
+  const regionNames = [...new Set(items.map((i) => i.region))];
+  const regions = getTaxonomy().regions.filter((r) => regionNames.includes(r.name));
 
   return (
     <>
       <h1>{category.name}</h1>
       <p>{category.description}</p>
+
+      <h2>Browse by region</h2>
+      <div className="grid">
+        {regions.map((r) => (
+          <Link key={r.slug} href={`/regions/${r.slug}`} className="card">
+            <h2>{r.name}</h2>
+            <p>Entries in {r.name}.</p>
+          </Link>
+        ))}
+      </div>
+
+      <h2 style={{ marginTop: 32 }}>Latest entries</h2>
       <ul className="entry-list">
-        {items.map((item) => (
+        {items.slice(0, 20).map((item) => (
           <li key={item.slug}>
             <Link href={itemUrl(item)}>
               <h2>{item.title}</h2>

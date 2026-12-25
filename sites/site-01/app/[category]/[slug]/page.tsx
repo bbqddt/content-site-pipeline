@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { getItems, getItem, getCategory, itemUrl } from "@/lib/data";
+import {
+  getItems,
+  getItem,
+  getCategory,
+  getTaxonomy,
+  itemUrl,
+} from "@/lib/data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -26,12 +32,35 @@ export default async function EntryPage({
   const { category: catSlug, slug } = await params;
   const item = getItem(slug);
   if (!item || item.category !== catSlug) notFound();
-  const category = getCategory(item.category);
+
+  const { site, categories, regions } = getTaxonomy();
+  const category = categories.find((c) => c.slug === item.category);
+  const region = regions.find((r) => r.name === item.region);
+  const base = site.baseUrl.replace(/\/$/, "");
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollegeOrUniversity",
+    name: item.title,
+    url: `${base}${itemUrl(item)}`,
+    address: { "@type": "PostalAddress", addressCountry: item.region },
+    sameAs: item.sourceUrl,
+  };
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+      />
       <p className="meta">
         <Link href={`/${item.category}`}>{category?.name ?? item.category}</Link>
+        {region && (
+          <>
+            {" · "}
+            <Link href={`/regions/${region.slug}`}>{region.name}</Link>
+          </>
+        )}
       </p>
       <h1>{item.title}</h1>
       <p>{item.summary}</p>
