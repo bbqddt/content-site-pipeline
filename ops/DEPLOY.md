@@ -40,12 +40,12 @@
 - 代码钩子：`components/HeadScripts.tsx` 读 `public/data/ad-config.json`，配置后才输出第三方脚本，空配置不加载任何统计/广告代码。
 - **AdSense（2026-12-25 后台已进）**：账号已存在，公开 publisher ID `pub-1032269269769807`（`ca-pub-1032269269769807`）；既有绑定站 `bbqddt.eu.org`。账号此前因不活动被停用，已点「重新启用账号」，收款资料已在档；仍待手机验证 + 站点审核。通过后：`adNetwork=adsense`、`adClient=ca-pub-1032269269769807`、`adSlot`=广告位 ID，AdSense 脚本与 `AdSlot` 自动渲染。
 - **GA4（2026-12-25 已打通并上线）**：建号「内容站矩阵」/ 媒体资源「内容站主站」（USD、求职与教育、目标=流量+互动），网站数据流 `content-site-pipeline` 绑定 `bbqddt.github.io`，衡量 ID **`G-ZX3J20W9GF`**；开通向导另生成 GTM 容器 `GTM-THGGW4MN`（暂不接入，直接用 gtag）。`ad-config.json.analyticsId` 已填，提交 `3d027ed`，`deploy-pages.sh` 发布到 `gh-pages`（部署提交 `7bd44ad`）；线上首页与 `/data/ad-config.json` 均已返回该 ID，页面输出 `googletagmanager.com/gtag/js?id=G-ZX3J20W9GF`，广告字段仍为 null、无 adsbygoogle。
-- **本机代理备注**：为绕过 v2rayN `geosite:category-ads-all -> block` 对 analytics 的拦截，桌面 UI 已把活动路由从 V3-绕过大陆 Whitelist（DB id `4637122663025844842`）切到 **V3-全局 Global（DB id `5688233319167186019`）**；原 DB 备份在本机 `F:\详长\v2rayN-With-Core\v2rayN-With-Core\guiConfigs\guiNDB.db.bak-20261225`。GA 完成后如需恢复国内直连分流，在 v2rayN 底部路由下拉切回「V3-绕过大陆(Whitelist)」即可，无需改库。
+- **本机代理备注**：为绕过 v2rayN `geosite:category-ads-all -> block` 对 analytics 的拦截，曾临时切到 V3-全局 Global（DB id `5688233319167186019`）；GA 完成后已于 2026-12-25 16:22 切回 **V3-绕过大陆 Whitelist（DB id `4637122663025844842`）**，实测 google.com 200、analytics.google.com 重新被规则拦截（GA 已建完，不影响线上 gtag 上报）。原 DB 备份在本机 `F:\详长\v2rayN-With-Core\v2rayN-With-Core\guiConfigs\guiNDB.db.bak-20261225`。
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 
 ## 仍被账号/凭证卡住的环节
-- AdSense：账号重新启用申请已提交，剩手机验证 + 站点审核闸门（短信验证码只能账号本人完成）；通过后才有广告位 ID，再回填 `adNetwork/adClient/adSlot` 并跑 `deploy-pages.sh`。github.io 子路径是否被受理以审核为准，既有可审站点是 `bbqddt.eu.org`；若 Pages 子域被拒，再评估挂自定义域名或把审核落到 `bbqddt.eu.org`。
+- AdSense：已能进入启用后台，收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。站点 `bbqddt.eu.org` 状态=**需要审核**、ads.txt=未找到（最后更新 2023-11-05）；审核详情要求在每页 `<head>` 放 `ca-pub-1032269269769807` 的 adsbygoogle 代码，勾选「我已放置代码」后点验证。**2026-12-25 经 Google DoH 实测 `bbqddt.eu.org` 为 NXDOMAIN（eu.org 无 A/NS 委派），旧站当前无 DNS/托管可放码**。需先恢复 eu.org 委派与托管，或接入可用自定义域名后再验证；若走 GitHub Pages 项目子路径，还要解决根域 `ads.txt` 与根路径内容（可建 `bbqddt.github.io` 用户页做跳转和 ads.txt）。审核通过生成广告位后回填 `adNetwork/adClient/adSlot` 并跑 `deploy-pages.sh`；若审核/付款再弹手机短信，需账号本人接管。
 - 自定义域名注册 / DNS（Pages 默认 `*.github.io` 已可用）。
 
 ## 常用命令（sites/site-01 下）
