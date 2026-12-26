@@ -38,6 +38,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   const items = getItemsByRegion(region.name);
   const provinces = getProvincesByRegion(region.name);
   const ungrouped = items.filter((item) => !getProvinceName(item));
+  const largestProvince = [...provinces].sort((a, b) => b.count - a.count)[0];
 
   return (
     <>
@@ -47,7 +48,26 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
         entry links to the official institution website; confirm admissions,
         programs, tuition, and contact details directly on the official site.
       </p>
-      <p className="meta">{items.length} entries</p>
+      <p className="meta">
+        {items.length} entries
+        {provinces.length > 0 ? ` · ${provinces.length} states or provinces` : ""}
+      </p>
+
+      <section className="body-section">
+        <h2>Directory coverage</h2>
+        <p>
+          This {region.name} reference aggregates public institution records
+          with their official source links and listed domains.
+          {largestProvince
+            ? ` The largest listed group is ${largestProvince.name} with ${largestProvince.count} entries.`
+            : ""}
+          {ungrouped.length > 0
+            ? ` ${ungrouped.length} entries do not include a state or province in the source record.`
+            : " Every listed record includes a state or province where one is available in the source."}
+          Use an institution’s official website to confirm current admissions,
+          programs, tuition, and contact details.
+        </p>
+      </section>
 
       {provinces.length > 0 && (
         <>

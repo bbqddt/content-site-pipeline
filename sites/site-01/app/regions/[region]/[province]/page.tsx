@@ -46,6 +46,9 @@ export default async function ProvincePage({
   if (!region) notFound();
   const province = getProvinceByRegion(region.name, provinceSlug);
   if (!province) notFound();
+  const otherProvinces = getProvincesByRegion(region.name).filter(
+    (entry) => entry.slug !== province.slug,
+  );
 
   return (
     <>
@@ -72,6 +75,24 @@ export default async function ProvincePage({
           </li>
         ))}
       </ul>
+
+      {otherProvinces.length > 0 && (
+        <section className="body-section">
+          <h2>Other provinces in {region.name}</h2>
+          <div className="grid">
+            {otherProvinces.map((entry) => (
+              <Link
+                key={entry.slug}
+                href={`/regions/${region.slug}/${entry.slug}`}
+                className="card"
+              >
+                <h2>{entry.name}</h2>
+                <p>{entry.count} universities</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

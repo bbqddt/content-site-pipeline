@@ -5,6 +5,7 @@ import {
   getCategory,
   getTaxonomy,
   getProvinceName,
+  getItemsByRegion,
   slugifyProvince,
   itemUrl,
 } from "@/lib/data";
@@ -61,6 +62,7 @@ export default async function EntryPage({
       entry.slug !== item.slug,
   );
   const related = [...sameProvince, ...otherRegionEntries].slice(0, 6);
+  const sameRegionCount = getItemsByRegion(item.region).length - 1;
 
   const institutionUrl = `${base}${itemUrl(item)}`;
   const ld = {
@@ -159,13 +161,32 @@ export default async function EntryPage({
       ))}
 
       <section className="body-section">
+        <h2>Record details</h2>
+        <dl>
+          <dt>Source record date</dt>
+          <dd>{item.updatedAt}</dd>
+          <dt>Official domain</dt>
+          <dd>{item.domain || "Not included in the public record"}</dd>
+          <dt>Directory grouping</dt>
+          <dd>{category?.name ?? item.category} · {item.region}</dd>
+          <dt>Related directory entries</dt>
+          <dd>
+            {sameRegionCount} other entries in {item.region}
+            {provinceName ? `, with ${sameProvince.length} more in ${provinceName}` : ""}.
+          </dd>
+        </dl>
+      </section>
+
+      <section className="body-section">
         <h2>About this entry</h2>
         <p>
           {item.title} appears in this public directory under {item.region}
           {provinceName ? `, ${provinceName}` : ""}. The record keeps the
           institution’s official source link and domain; this page does not
-          replace the university’s own website for admissions or program
-          questions.
+          replace the university’s own website for admissions, deadlines,
+          programs, tuition, or contact questions. When comparing institutions,
+          confirm the official name, location, and domain before relying on the
+          directory record.
         </p>
       </section>
 
