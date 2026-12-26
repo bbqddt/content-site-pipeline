@@ -44,6 +44,9 @@ export default async function EntryPage({
   const region = regions.find((r) => r.name === item.region);
   const base = site.baseUrl.replace(/\/$/, "");
   const ad = getAdConfig();
+  const related = getItems()
+    .filter((entry) => entry.region === item.region && entry.slug !== item.slug)
+    .slice(0, 6);
 
   const ld = {
     "@context": "https://schema.org",
@@ -88,6 +91,20 @@ export default async function EntryPage({
         </a>{" "}
         · Updated {item.updatedAt}
       </p>
+
+      {related.length > 0 && (
+        <section className="body-section">
+          <h2>Other universities in {item.region}</h2>
+          <ul className="entry-list">
+            {related.map((entry) => (
+              <li key={entry.slug}>
+                <Link href={itemUrl(entry)}>{entry.title}</Link>
+                <p className="meta">{entry.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

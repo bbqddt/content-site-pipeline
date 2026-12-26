@@ -33,6 +33,11 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   return (
     <>
       <h1>{region.name}</h1>
+      <p>
+        Browse {items.length} public university records in {region.name}. Each
+        entry links to the official institution website; confirm admissions,
+        programs, and contact details directly on the official site.
+      </p>
       <p className="meta">{items.length} entries</p>
       <ul className="entry-list">
         {items.map((item) => (

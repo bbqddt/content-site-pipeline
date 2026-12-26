@@ -4,6 +4,14 @@ import { getTaxonomy, getItems, itemUrl } from "@/lib/data";
 export default function HomePage() {
   const { categories, regions, site } = getTaxonomy();
   const items = getItems();
+  const base = site.baseUrl.replace(/\/$/, "");
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: `${base}/`,
+    description: site.tagline,
+  };
 
   return (
     <>
@@ -50,6 +58,10 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
     </>
   );
 }
