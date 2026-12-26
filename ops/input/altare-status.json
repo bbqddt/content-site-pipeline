@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T20:57:00+08:00",
+  "checkedAt": "2026-12-26T21:26:00+08:00",
   "account": {
     "username": "bbqddt",
     "email": "bbqddt2@gmail.com",
@@ -18,7 +18,7 @@
     "active": 0,
     "limit": 3,
     "blocked": true,
-    "blockReason": "Phone verification required before Go machines can start.",
+    "blockReason": "Phone verification required before Go machines can start; console Apps check again still says verification is pending.",
     "oldBox1": {
       "id": "80468384-110e-4e83-9dd1-10c1ac90c10e",
       "apiStatus": 403,
@@ -28,7 +28,7 @@
   },
   "apps": {
     "accessible": false,
-    "blockReason": "Free app hosting still pending mobile verification; Check again reports \"Verification is still pending.\" Paid purchase can also unlock hosting without phone.",
+    "blockReason": "Free app hosting still pending mobile verification; Check again reports \"Verification is still pending. Tap Link Mobile Device to continue.\" Paid purchase can also unlock hosting without phone.",
     "resourceUsage": {
       "memory": "0 / 4 GiB",
       "cpu": "0% / 125%",
@@ -38,7 +38,7 @@
   },
   "instances": {
     "count": 0,
-    "requirement": "Paid monthly instance from team Funds."
+    "requirement": "Paid monthly instance from team Funds; Funds balance is $0.00 and creation requires Add funds."
   },
   "functions": [
     {
@@ -120,7 +120,7 @@
       "todayBolts": 13.33,
       "streakDays": 1,
       "nextRewardBolts": 14,
-      "nextRewardEta": "约 11h39m 后"
+      "nextRewardEta": "约 10h33m 后"
     },
     "afk": {
       "baseBoltsPerMinute": 0.04,
@@ -128,7 +128,7 @@
       "totalBoltsPerMinute": 0.06,
       "dailyCapBolts": 30,
       "blocked": true,
-      "blockReason": "Console 提示需先完成手机验证才能赚取 AFK Bolts。"
+      "blockReason": "Console AFK session shows Not connected and requires phone verification before earning AFK Bolts; 514 people are AFK now, party boost 1.5×."
     },
     "referral": {
       "link": "https://console.altare.gg/register?ref=UMXP9A",
