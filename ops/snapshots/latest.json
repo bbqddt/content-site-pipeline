@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
   "site": "site-01",
-  "capturedAt": "2026-12-26T12:49:27.423Z",
+  "capturedAt": "2026-12-26T13:15:37.986Z",
   "pageCount": 2826,
   "urls": [
     "https://bbqddt.github.io/content-site-pipeline/",
@@ -2832,9 +2832,7 @@
     "https://bbqddt.github.io/content-site-pipeline/university/zane-state-college-us"
   ],
   "diff": {
-    "new": [
-      "https://bbqddt.github.io/content-site-pipeline/guides/verify-website"
-    ],
+    "new": [],
     "removed": []
   },
   "metrics": {
