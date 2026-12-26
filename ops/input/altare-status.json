@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-26T12:11:01+08:00",
+  "account": {
+    "username": "bbqddt",
+    "email": "bbqddt2@gmail.com",
+    "plan": "always-free",
+    "emailVerified": true,
+    "discordLinked": true,
+    "phoneLinked": false,
+    "canHost": false,
+    "paid": false
+  },
+  "goMachines": {
+    "active": 0,
+    "limit": 3,
+    "blocked": true,
+    "blockReason": "Phone verification required before Go machines can start.",
+    "oldBox1": {
+      "id": "80468384-110e-4e83-9dd1-10c1ac90c10e",
+      "apiStatus": 403,
+      "sshReachable": false,
+      "sshNote": "kex_exchange_identification: connection closed by remote host."
+    }
+  },
+  "apps": {
+    "accessible": false,
+    "blockReason": "Free app hosting requires mobile device verification or a completed purchase."
+  },
+  "instances": {
+    "count": 0,
+    "requirement": "Paid monthly instance from team Funds."
+  },
+  "functions": [
+    {
+      "name": "gate-check",
+      "status": "live",
+      "address": "https://gate-check.go.altare.global",
+      "note": "Hello world edge function used to verify the free function surface is not phone-gated."
+    }
+  ],
+  "storage": {
+    "kvNamespaces": 0,
+    "u3Buckets": 0,
+    "databases": 0,
+    "queues": 0
+  },
+  "ai": {
+    "plan": "free",
+    "activeKeys": 1,
+    "creditUsd": 0,
+    "usedUsd": 0
+  },
+  "workstationQueue": {
+    "inQueue": true,
+    "position": 1212,
+    "total": 1217,
+    "plan": "free"
+  },
+  "mobileVerification": {
+    "consoleUrl": "https://console.altare.gg/verify-phone",
+    "androidApk": "/downloads/altare-0.2.5-build19.apk",
+    "checksumJson": "/downloads/altare-verify-release.json",
+    "alternatives": ["Android app link", "iPhone/iPad one-time profile", "completed paid purchase"]
+  }
+}

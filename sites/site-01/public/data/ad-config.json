@@ -3,5 +3,5 @@
   "adClient": "ca-pub-1032269269769807",
   "adSlot": null,
   "analyticsId": "G-ZX3J20W9GF",
-  "note": "2026-12-25 为提交 GitHub Pages 站点验证，先启用 AdSense Auto ads loader：adNetwork=adsense、adClient=ca-pub-1032269269769807；adSlot 仍为 null，待站点审核通过并创建广告单元后回填。根用户页 https://bbqddt.github.io/ 提供 /ads.txt 与入口，项目站 https://bbqddt.github.io/content-site-pipeline/ 所有页面输出同一验证脚本和 GA4。旧站 bbqddt.eu.org 仍为 NXDOMAIN、AdSense 状态需要审核。GA4：账号「内容站矩阵」、媒体资源「内容站主站」、数据流 content-site-pipeline，衡量 ID G-ZX3J20W9GF；GTM 容器 GTM-THGGW4MN 暂不接入。"
+  "note": "2026-12-26 后台复核：bbqddt.github.io 所有权已验证、审核申请已于 2026-12-25 17:03 提交，当前仍为「正在准备」；adSlot=null，待审核通过并创建广告单元后回填。线上保留 AdSense Auto ads loader 和 GA4 G-ZX3J20W9GF。根用户页 https://bbqddt.github.io/ 提供 /ads.txt 与入口，项目站 https://bbqddt.github.io/content-site-pipeline/ 所有页面输出同一验证脚本和 GA4。旧站 bbqddt.eu.org 下拉框中仍存在，但公网 DNS 为 NXDOMAIN，未作为本次变现站点。GTM 容器 GTM-THGGW4MN 暂不接入。"
 }

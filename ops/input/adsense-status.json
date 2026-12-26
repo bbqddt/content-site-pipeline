@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-26T12:18:00+08:00",
+  "account": {
+    "email": "bbqddt2@gmail.com",
+    "publisherId": "pub-1032269269769807",
+    "adClient": "ca-pub-1032269269769807"
+  },
+  "site": {
+    "domain": "bbqddt.github.io",
+    "detailUrl": "https://adsense.google.com/adsense/u/0/pub-1032269269769807/sites/detail/url=bbqddt.github.io",
+    "status": "正在准备",
+    "ownershipVerified": true,
+    "reviewRequested": true,
+    "reviewRequestedAt": "2026-12-25 17:03",
+    "reviewWindow": "通常几天内完成，部分情况需要 2-4 周",
+    "manualAdSlot": null,
+    "manualAdUnits": 0,
+    "activeAdsLoader": true,
+    "note": "后台实测：站点所有权已验证，审核申请已提交；当前仍在 Google 审核中，暂无可手动回填的广告位 ID。"
+  },
+  "otherSites": [
+    {
+      "domain": "bbqddt.eu.org",
+      "note": "下拉框中仍存在旧站点；公网 DNS 为 NXDOMAIN，未作为本次变现站点。"
+    }
+  ],
+  "onlineChecks": {
+    "rootAdsTxt": "https://bbqddt.github.io/ads.txt",
+    "projectAdsTxt": "https://bbqddt.github.io/content-site-pipeline/ads.txt",
+    "adsTxt": "google.com, pub-1032269269769807, DIRECT, f08c47fec0942fa0",
+    "adsenseLoaderLive": true,
+    "analyticsId": "G-ZX3J20W9GF"
+  }
+}

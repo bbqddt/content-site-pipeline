@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-26T12:39:00+08:00",
+  "resource": {
+    "url": "https://bbqddt.github.io/content-site-pipeline/",
+    "verified": true,
+    "verificationFile": "https://bbqddt.github.io/content-site-pipeline/google9f93936dfc837bbf.html"
+  },
+  "sitemap": {
+    "submittedUrl": "https://bbqddt.github.io/content-site-pipeline/sitemap.xml",
+    "gscStatus": "无法抓取",
+    "discoveredPages": 0,
+    "lastRead": "2026-12-25",
+    "resubmission": {
+      "action": "已在 GSC 移除旧 sitemap 记录，再重新提交 sitemap.xml；弹窗显示已成功提交。",
+      "submittedAt": "2026-12-26 12:30",
+      "note": "重新提交后后台仍短暂沿用旧的「无法抓取」状态，需等待 Google 重新抓取；不能把这条旧状态直接判为线上 XML 损坏。"
+    },
+    "publicCheck": {
+      "status": 200,
+      "contentType": "application/xml",
+      "bytes": 440539,
+      "urlCount": 2825,
+      "uniqueCount": 2825,
+      "duplicateCount": 0,
+      "intermittent503": "首次 curl 曾遇到 GitHub Pages 上游 503，重试后恢复 200；健康检查脚本已对每个端点重试 3 次。",
+      "sitemapSplit": "本地静态包已拆为 sitemap.xml 索引 + sitemap-1.xml 至 sitemap-6.xml 共 6 个分块，合计 2825 个 URL。",
+      "note": "XML 可下载、URL 均为项目站绝对地址；GSC 侧仍等待重新抓取后更新发现网页数。"
+    }
+  },
+  "urlInspections": [
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/",
+      "gscStatus": "网址已收录到 Google",
+      "action": "无需再次请求"
+    },
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/about",
+      "gscStatus": "网址尚未收录到 Google",
+      "action": "已请求编入索引",
+      "requestedAt": "2026-12-26 12:20"
+    },
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/guides",
+      "gscStatus": "网址尚未收录到 Google",
+      "action": "已请求编入索引",
+      "requestedAt": "2026-12-26 12:22"
+    },
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/regions/united-states",
+      "gscStatus": "网址尚未收录到 Google",
+      "action": "已请求编入索引",
+      "requestedAt": "2026-12-26 12:23"
+    },
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/university/marywood-university-us",
+      "gscStatus": "网址尚未收录到 Google",
+      "action": "已请求编入索引",
+      "requestedAt": "2026-12-26 12:25"
+    }
+  ],
+  "indexReport": {
+    "status": "正在处理数据，请过 1 天左右再来查看",
+    "note": "网页索引报告尚未生成完整统计；首页已收录，其余关键入口已进入优先抓取队列。"
+  }
+}

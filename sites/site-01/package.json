@@ -5,12 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:export": "NEXT_EXPORT=1 next build",
+    "build:export": "NEXT_EXPORT=1 next build && node scripts/split-sitemap.mjs",
     "start": "next start",
     "lint": "next lint",
     "ingest": "node ingest/build-items.mjs",
     "enrich": "node ingest/enrich.mjs",
-    "postbuild": "node scripts/copy-static.mjs"
+    "postbuild": "node scripts/copy-static.mjs && node scripts/split-sitemap.mjs"
   },
   "dependencies": {
     "next": "^15.1.0",

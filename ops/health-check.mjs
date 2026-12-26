@@ -11,6 +11,10 @@ const outFile = path.join(outDir, "site-health.json");
 
 const project = "https://bbqddt.github.io/content-site-pipeline";
 const root = "https://bbqddt.github.io";
+const sitemapLocal = path.join(__dirname, "..", "sites", "site-01", "out", "sitemap.xml");
+const sitemapChunks = fs.existsSync(sitemapLocal)
+  ? [...fs.readFileSync(sitemapLocal, "utf8").matchAll(/<loc>([^<]+\.xml)<\/loc>/g)].map((m) => m[1])
+  : [];
 const checks = [
   { name: "home", url: `${project}/` },
   { name: "about", url: `${project}/about` },
@@ -21,6 +25,9 @@ const checks = [
   { name: "region", url: `${project}/regions/united-states` },
   { name: "province", url: `${project}/regions/united-states/arizona` },
   { name: "sitemap", url: `${project}/sitemap.xml` },
+  ...sitemapChunks.map((url, index) => ({ name: `sitemap-chunk-${index + 1}`, url })),
+  { name: "gsc-verify", url: `${project}/google9f93936dfc837bbf.html` },
+  { name: "project-robots", url: `${project}/robots.txt` },
   { name: "project-ads-txt", url: `${project}/ads.txt` },
   { name: "root-ads-txt", url: `${root}/ads.txt` },
   { name: "root-robots", url: `${root}/robots.txt` },

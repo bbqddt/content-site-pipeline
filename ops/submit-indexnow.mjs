@@ -11,6 +11,21 @@ const HOST = "bbqddt.github.io";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_URL = `https://${HOST}/content-site-pipeline/sitemap.xml`;
 
+function readLocals(xml) {
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const isIndex = locs.length > 0 && locs.every((loc) => loc.endsWith(".xml"));
+  if (!isIndex) return locs;
+
+  const urls = [];
+  for (const loc of locs) {
+    const file = path.join(SITE_DIR, "out", path.basename(loc));
+    if (!fs.existsSync(file)) continue;
+    const chunk = fs.readFileSync(file, "utf8");
+    urls.push(...[...chunk.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  }
+  return urls;
+}
+
 async function readSitemap() {
   const local = path.join(SITE_DIR, "out/sitemap.xml");
   let xml = "";
@@ -21,11 +36,11 @@ async function readSitemap() {
     if (!res.ok) throw new Error(`sitemap HTTP ${res.status}`);
     xml = await res.text();
   }
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  return readLocals(xml);
 }
 
-const sitemapUrls = await readSitemap();
-const urls = [`https://${HOST}/`, ...sitemapUrls];
+const sitemapUrls = [...new Set(await readSitemap())];
+const urls = [...new Set([`https://${HOST}/`, ...sitemapUrls])];
 const body = {
   host: HOST,
   key: KEY,
