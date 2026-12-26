@@ -4,7 +4,7 @@
 - 已部署到 **GitHub Pages 固定托管**：https://bbqddt.github.io/content-site-pipeline/
 - 仓库：`bbqddt/content-site-pipeline`（公开）；`main` 存源码，`gh-pages` 存静态导出包（根目录，带 `.nojekyll`）。
 - 首页/类目/地区/条目/指南/核验指南/搜索/sitemap 索引与 6 个分块/robots 公网 200，条目页 CollegeOrUniversity、BreadcrumbList、FAQPage JSON-LD 正常，CSS/JS 资源可达。
-- 2026-12-26 最新部署：项目站 gh-pages `2cf3f99`；源码 main `280a6a4`，根仓 main `77902ab`。健康检查 21/21，IndexNow 已提交 2827 个 URL。
+- 2026-12-26 最新部署：项目站 gh-pages `f77bf08`；源码 main `e245ef0`，根仓 main `77902ab`。健康检查 21/21，IndexNow 已提交 2827 个 URL；本地静态包 2828 个 HTML、52627 条内部链接、断链 0。
 - 另保留 pinggy 临时隧道做本机预览（见下），约 60 分钟过期、重启即变，非正式地址。
 
 ## 上线前配置（已完成）
@@ -51,6 +51,7 @@
 - **省份/州分组、详情页补强与站内搜索（2026-12-26）**：确定性回填 `province`、`domain` 字段，新增地区下省份/州聚合页；详情页补面包屑、FAQPage/BreadcrumbList 结构化数据、同省优先相关大学和官方来源核验说明；新增 `/guides` 指南页和 `/search` 站内检索。`npm run build:export` 生成 2830 个静态页面，sitemap 含 62 个省份/州分组 URL、指南页和搜索页。
 - **sitemap 分块（2026-12-26）**：`scripts/split-sitemap.mjs` 在静态导出后把 2826 个 URL 拆成 `sitemap.xml` 索引 + `sitemap-1.xml` 至 `sitemap-6.xml`，避免单个大 sitemap 遇到上游超时；健康检查会自动读取索引中的分块 URL 并逐个复测。GSC 除索引外，已把 6 个分块也逐个提交；后台抓取状态仍待 Google 刷新。
 - **核验指南页（2026-12-26）**：新增 `/guides/verify-website`，包含高校官网名称/地点/域名/联系方式核验清单和 FAQPage 结构化数据；首页、指南页、详情页、全站页脚和根域入口页均已补站内链接，快照与 sitemap 均已纳入。
+- **目录覆盖与详情补强（2026-12-26）**：条目页新增来源记录日期、官方域名、目录分组和相关条目数；地区页新增覆盖范围、最大省份/州和未分组条目说明；省份/州页补同地区其他省份链接。重新静态导出 2826 个 URL、6 个 sitemap 分块，线上新小节已复测生效。
 
 ## 仍被账号/凭证卡住的环节
 - AdSense：收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。`bbqddt.github.io` 已完成代码验证并提交审核，后续只需等审核结果、观察 ads.txt 抓取状态；审核通过并创建广告单元后回填 `adSlot`。旧站 `bbqddt.eu.org` 仍为 NXDOMAIN（eu.org 无 A/NS 委派），如需保留该域名需先恢复 DNS/托管；若审核、身份验证或付款弹手机短信，需账号本人接管。
