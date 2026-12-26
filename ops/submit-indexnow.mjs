@@ -29,7 +29,7 @@ const body = {
   host: HOST,
   key: KEY,
   keyLocation: KEY_LOCATION,
-  urls,
+  urlList: urls,
 };
 
 const res = await fetch("https://api.indexnow.org/indexnow", {
