@@ -59,3 +59,5 @@
 - `GH_TOKEN=<令牌> bash ops/deploy-pages.sh`：用 HTTPS 令牌重新导出并发布项目 Pages。
 - `SSH_KEY=/home/user/.ssh/id_ed25519_contentsite bash ops/deploy-pages.sh`：用项目仓 deploy key 发布。
 - `SSH_KEY=/home/user/.ssh/id_ed25519 bash ops/deploy-root-pages.sh`：发布 `bbqddt.github.io` 根页、ads.txt、robots。
+- `node ops/health-check.mjs`：检查公网首页、基础页、sitemap、ads.txt、robots 可达性。
+- VM 重启后重启监控：`tmux new-session -d -s contentsite-monitor -c /home/user/contentsites/ops '/home/user/contentsites/ops/monitor-loop.sh'`。

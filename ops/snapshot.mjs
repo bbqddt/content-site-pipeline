@@ -44,8 +44,14 @@ function main() {
   const items = readJsonSafe(path.join(dataDir, "items.json"), []);
 
   // 1. 页面清单（与 sitemap.xml 同源）
-  const urls = [baseUrl];
+  const urls = [
+    `${baseUrl}/`,
+    `${baseUrl}/about`,
+    `${baseUrl}/privacy`,
+    `${baseUrl}/contact`,
+  ];
   for (const c of taxonomy.categories || []) urls.push(`${baseUrl}/${c.slug}`);
+  for (const r of taxonomy.regions || []) urls.push(`${baseUrl}/regions/${r.slug}`);
   for (const i of items) urls.push(`${baseUrl}/${i.category}/${i.slug}`);
   const urlSet = new Set(urls);
 

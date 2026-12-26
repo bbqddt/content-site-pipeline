@@ -1,7 +1,7 @@
 {
   "site-01": {
     "dir": "../sites/site-01",
-    "baseUrl": "https://example.com",
-    "notes": "baseUrl 上线前替换为真实域名；站点方向只改 public/data，流水线不动"
+    "baseUrl": "https://bbqddt.github.io/content-site-pipeline",
+    "notes": "Global University Directory; 站点方向只改 public/data，流水线不动"
   }
 }

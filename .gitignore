@@ -2,3 +2,7 @@ node_modules/
 .next/
 out/
 *.log
+ops/input/metrics.json
+ops/input/revenue.json
+ops/input/site-health.json
+ops/snapshots/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
