@@ -24,7 +24,8 @@ async function readSitemap() {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 
-const urls = await readSitemap();
+const sitemapUrls = await readSitemap();
+const urls = [`https://${HOST}/`, ...sitemapUrls];
 const body = {
   host: HOST,
   key: KEY,
