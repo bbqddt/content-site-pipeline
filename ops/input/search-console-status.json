@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T20:35:00+08:00",
+  "checkedAt": "2026-12-26T20:53:00+08:00",
   "resource": {
     "url": "https://bbqddt.github.io/content-site-pipeline/",
     "verified": true,
@@ -19,11 +19,11 @@
       "status": 200,
       "contentType": "application/xml",
       "bytes": 440539,
-      "urlCount": 2825,
-      "uniqueCount": 2825,
+      "urlCount": 2826,
+      "uniqueCount": 2826,
       "duplicateCount": 0,
       "intermittent503": "首次 curl 曾遇到 GitHub Pages 上游 503，重试后恢复 200；健康检查脚本已对每个端点重试 3 次。",
-      "sitemapSplit": "本地静态包已拆为 sitemap.xml 索引 + sitemap-1.xml 至 sitemap-6.xml 共 6 个分块，合计 2825 个 URL。",
+      "sitemapSplit": "本地静态包已拆为 sitemap.xml 索引 + sitemap-1.xml 至 sitemap-6.xml 共 6 个分块，合计 2826 个 URL。",
       "note": "XML 可下载、URL 均为项目站绝对地址；GSC 侧仍等待重新抓取后更新发现网页数。"
     },
     "submittedAt": "2026-12-26 20:32",
@@ -36,7 +36,7 @@
       "https://bbqddt.github.io/content-site-pipeline/sitemap-5.xml",
       "https://bbqddt.github.io/content-site-pipeline/sitemap-6.xml"
     ],
-    "note": "2026-12-26 20:32 除索引外，又把 6 个分块 sitemap-1.xml 至 sitemap-6.xml 逐个提交到 GSC；提交弹窗均显示已成功提交。后台列表仍显示「无法抓取」、已发现网页 0，状态尚未刷新；公网用 Googlebot UA 复测 robots、索引和分块均为 200，需等 Google 重新抓取。"
+    "note": "2026-12-26 20:32 除索引外，又把 6 个分块 sitemap-1.xml 至 sitemap-6.xml 逐个提交到 GSC；提交弹窗均显示已成功提交。后台列表仍显示「无法抓取」、已发现网页 0，状态尚未刷新；公网复测 robots、索引和分块均为 200，本地静态包合计 2826 个 URL，需等 Google 重新抓取。"
   },
   "urlInspections": [
     {
@@ -67,10 +67,16 @@
       "gscStatus": "网址尚未收录到 Google",
       "action": "已请求编入索引",
       "requestedAt": "2026-12-26 12:25"
+    },
+    {
+      "url": "https://bbqddt.github.io/content-site-pipeline/guides/verify-website",
+      "gscStatus": "网址尚未收录到 Google",
+      "action": "已请求编入索引",
+      "requestedAt": "2026-12-26 20:51"
     }
   ],
   "indexReport": {
     "status": "正在处理数据，请过 1 天左右再来查看",
-    "note": "网页索引报告仍未生成完整统计；首页已收录，About、Guides、美国地区页和 Marywood 详情页此前已请求编入索引。新增 /guides/verify-website 已进入静态 sitemap，待重新部署和抓取。"
+    "note": "网页索引报告仍未生成完整统计；首页已收录，About、Guides、美国地区页、Marywood 详情页和核验指南页已进入优先抓取队列；完整收录状态仍等待 Google 重新抓取。"
   }
 }

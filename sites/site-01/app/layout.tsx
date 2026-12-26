@@ -36,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/about">About</Link>
             <Link href="/search">Search</Link>
             <Link href="/guides">Guide</Link>
+            <Link href="/guides/verify-website">Verify a website</Link>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/contact">Contact</Link>
           </nav>
