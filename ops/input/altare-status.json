@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T12:55:00+08:00",
+  "checkedAt": "2026-12-26T20:22:30+08:00",
   "account": {
     "username": "bbqddt",
     "email": "bbqddt2@gmail.com",
@@ -28,7 +28,13 @@
   },
   "apps": {
     "accessible": false,
-    "blockReason": "Free app hosting requires mobile device verification or a completed purchase."
+    "blockReason": "Free app hosting still pending mobile verification; Check again reports \"Verification is still pending.\" Paid purchase can also unlock hosting without phone.",
+    "resourceUsage": {
+      "memory": "0 / 4 GiB",
+      "cpu": "0% / 125%",
+      "disk": "0 / 15 GiB",
+      "appSlots": "0 / 1"
+    }
   },
   "instances": {
     "count": 0,
@@ -49,10 +55,36 @@
     "queues": 0
   },
   "ai": {
-    "plan": "free",
+    "baseUrl": "https://inference.altare.global/v1",
+    "plan": "always-free",
     "activeKeys": 1,
-    "creditUsd": 0,
-    "usedUsd": 0
+    "requestsThisMonth": 0,
+    "usedUsd": 0.0,
+    "apiCreditUsd": 0.0,
+    "planCreditUsd": 0.0,
+    "boughtCreditUsd": 0.0,
+    "rateLimits": {
+      "requestsPerMinute": 240,
+      "perFlagshipModelPerMinute": 60
+    },
+    "paidPlans": [
+      {
+        "name": "Starter",
+        "monthlyUsd": 9.5
+      },
+      {
+        "name": "Builder",
+        "monthlyUsd": 19.0
+      },
+      {
+        "name": "Pro",
+        "monthlyUsd": 38.0
+      },
+      {
+        "name": "Ultra",
+        "monthlyUsd": 76.0
+      }
+    ]
   },
   "workstationQueue": {
     "inQueue": true,
@@ -64,6 +96,97 @@
     "consoleUrl": "https://console.altare.gg/verify-phone",
     "androidApk": "/downloads/altare-0.2.5-build19.apk",
     "checksumJson": "/downloads/altare-verify-release.json",
-    "alternatives": ["Android app link", "iPhone/iPad one-time profile", "completed paid purchase"]
+    "alternatives": [
+      "Android app link",
+      "iPhone/iPad one-time profile",
+      "completed paid purchase"
+    ]
+  },
+  "wallet": {
+    "bolts": 63.33,
+    "inviteBolts": 0,
+    "recentIn": "+13.33 daily reward",
+    "recentOut": 0,
+    "transferEnabled": false,
+    "storeBlocked": {
+      "alwaysOnPassCostBolts": 100,
+      "alwaysOnPassShortfallBolts": 36.67,
+      "note": "63.33 bolts 不足以购买 24 小时常开；内存/CPU/磁盘/插槽加价项也未下单。"
+    }
+  },
+  "rewards": {
+    "daily": {
+      "claimedAt": "2026-12-26 20:19",
+      "todayBolts": 13.33,
+      "streakDays": 1,
+      "nextRewardBolts": 14,
+      "nextRewardEta": "约 11h39m 后"
+    },
+    "afk": {
+      "baseBoltsPerMinute": 0.04,
+      "partyBoostBoltsPerMinute": 0.02,
+      "totalBoltsPerMinute": 0.06,
+      "dailyCapBolts": 30,
+      "blocked": true,
+      "blockReason": "Console 提示需先完成手机验证才能赚取 AFK Bolts。"
+    },
+    "referral": {
+      "link": "https://console.altare.gg/register?ref=UMXP9A",
+      "code": "UMXP9A",
+      "invited": 0,
+      "rewarded": 0,
+      "pending": 0,
+      "earnedBolts": 0,
+      "newAccountBonusBolts": 20,
+      "referrerBonusBolts": 10
+    }
+  },
+  "planLimits": {
+    "appHosting": {
+      "slots": 1,
+      "ramGiB": 4,
+      "cpu": "125%",
+      "diskGiB": 15,
+      "snapshots": 3
+    },
+    "storage": {
+      "u3GiB": 10,
+      "u3Buckets": 5,
+      "u3AccessKeys": 10,
+      "kvGiB": 1,
+      "kvNamespaces": 5,
+      "kvReadsPerMonth": 3000000,
+      "kvWritesPerMonth": 300000
+    },
+    "databases": {
+      "postgres": 1,
+      "mysql": 1,
+      "valkey": 1,
+      "sqlMemoryMb": 256,
+      "sqlDiskGiB": 1
+    },
+    "functions": {
+      "count": 10,
+      "requestsPerMonth": 3000000,
+      "cpuMsPerRequest": 50
+    },
+    "queues": {
+      "count": 3,
+      "operationsPerMonth": 1000000
+    },
+    "cron": {
+      "count": 5,
+      "minimumIntervalMinutes": 5
+    },
+    "domains": {
+      "dnsZones": 5
+    },
+    "workstation": {
+      "machines": 1,
+      "sharedVcpus": 2,
+      "memoryGiB": 4,
+      "diskGiB": 60,
+      "sessionLimitHours": 24
+    }
   }
 }

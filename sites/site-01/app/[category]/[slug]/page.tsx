@@ -190,6 +190,18 @@ export default async function EntryPage({
         </dl>
       </section>
 
+      <section className="body-section">
+        <h2>Before contacting this institution</h2>
+        <p>
+          Use the{" "}
+          <Link href="/guides/verify-website">
+            official website verification checklist
+          </Link>{" "}
+          to confirm the institution name, location, domain, and contact page
+          before requesting admissions or program information.
+        </p>
+      </section>
+
       <AdSlot adClient={ad.adClient} adSlot={ad.adSlot} />
 
       <p className="meta">

@@ -61,7 +61,20 @@ export default function GuidesPage() {
       </section>
 
       <section className="body-section">
-        <h2>3. Compare public directory entries</h2>
+        <h2>3. Verify the official website before contacting</h2>
+        <p>
+          Before requesting admissions information, match the institution name,
+          location, listed domain, and contact page. The dedicated checklist
+          explains how to keep official requests on the university’s own site:{" "}
+          <Link href="/guides/verify-website">
+            How to verify an official university website
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="body-section">
+        <h2>4. Compare public directory entries</h2>
         <p>
           When comparing universities, record the country, state or province
           when available, official domain, and source link. The directory entry
@@ -72,7 +85,7 @@ export default function GuidesPage() {
       </section>
 
       <section className="body-section">
-        <h2>4. What this directory does not include</h2>
+        <h2>5. What this directory does not include</h2>
         <p>
           This site does not store admissions quotas, tuition amounts, scholarship
           decisions, campus photographs, or program lists as verified facts.

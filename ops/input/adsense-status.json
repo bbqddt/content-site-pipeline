@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T12:18:00+08:00",
+  "checkedAt": "2026-12-26T20:33:00+08:00",
   "account": {
     "email": "bbqddt2@gmail.com",
     "publisherId": "pub-1032269269769807",
@@ -16,7 +16,7 @@
     "manualAdSlot": null,
     "manualAdUnits": 0,
     "activeAdsLoader": true,
-    "note": "后台实测：站点所有权已验证，审核申请已提交；当前仍在 Google 审核中，暂无可手动回填的广告位 ID。"
+    "note": "后台实测：站点所有权已验证、审核申请已提交；2026-12-26 20:33 复查仍为「正在准备」，未出现通过/拒绝结果，也无可手动回填的广告位 ID。通知列表未见新的站点审核驳回通知。"
   },
   "otherSites": [
     {

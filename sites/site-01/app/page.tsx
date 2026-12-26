@@ -50,7 +50,12 @@ export default function HomePage() {
       <p>
         Learn how to browse by country, verify an official university website,
         and compare public directory entries.{" "}
-        <Link href="/guides">Read the university directory guide</Link>.
+        <Link href="/guides">Read the university directory guide</Link> or use
+        the{" "}
+        <Link href="/guides/verify-website">
+          official website verification checklist
+        </Link>
+        .
       </p>
 
       <h2 style={{ marginTop: 32 }}>Latest entries</h2>
