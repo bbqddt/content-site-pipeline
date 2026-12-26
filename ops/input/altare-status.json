@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T12:11:01+08:00",
+  "checkedAt": "2026-12-26T12:55:00+08:00",
   "account": {
     "username": "bbqddt",
     "email": "bbqddt2@gmail.com",
@@ -7,6 +7,10 @@
     "emailVerified": true,
     "discordLinked": true,
     "phoneLinked": false,
+    "registered": false,
+    "removed": false,
+    "sessionHosting": false,
+    "checkInRequired": false,
     "canHost": false,
     "paid": false
   },
@@ -35,7 +39,7 @@
       "name": "gate-check",
       "status": "live",
       "address": "https://gate-check.go.altare.global",
-      "note": "Hello world edge function used to verify the free function surface is not phone-gated."
+      "note": "Hello world edge function used to verify the free function surface is not phone-gated；2026-12-26 复测公网 GET HTTP 200。"
     }
   ],
   "storage": {
