@@ -4,7 +4,7 @@
 - 已部署到 **GitHub Pages 固定托管**：https://bbqddt.github.io/content-site-pipeline/
 - 仓库：`bbqddt/content-site-pipeline`（公开）；`main` 存源码，`gh-pages` 存静态导出包（根目录，带 `.nojekyll`）。
 - 首页/类目/地区/条目/指南/核验指南/搜索/sitemap 索引与 6 个分块/robots 公网 200，条目页 CollegeOrUniversity、BreadcrumbList、FAQPage JSON-LD 正常，CSS/JS 资源可达。
-- 2026-12-26 最新部署：项目站 gh-pages `f77bf08`；源码 main `e245ef0`，根仓 main `77902ab`。健康检查 21/21，IndexNow 已提交 2827 个 URL；本地静态包 2828 个 HTML、52627 条内部链接、断链 0。
+- 2026-12-26 最新部署：项目站 gh-pages `f77bf08`；源码 main `d2af6b8`，根仓 main `77902ab`。健康检查 21/21，IndexNow 已提交 2827 个 URL；本地静态包 2828 个 HTML、52627 条内部链接、断链 0。
 - 另保留 pinggy 临时隧道做本机预览（见下），约 60 分钟过期、重启即变，非正式地址。
 
 ## 上线前配置（已完成）
