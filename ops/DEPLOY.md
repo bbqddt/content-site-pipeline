@@ -44,6 +44,7 @@
 - Adsterra 兜底：`adNetwork` 设 `adsterra`，按其 placement 代码接 `AdSlot`（占位结构已预留）。
 - 指标回流：GA 上线后，采集脚本写入 `ops/input/metrics.json`；广告报表写入 `ops/input/revenue.json`；cron 每天跑 `ops/daily-snapshot.sh`。
 - **Google Search Console（2026-12-25 已验证并提交 sitemap）**：URL 前缀资源 `https://bbqddt.github.io/content-site-pipeline/` 用 HTML 文件 `google9f93936dfc837bbf.html` 验证通过；已提交 `sitemap.xml`，GSC 弹窗确认「已成功提交站点地图」。验证文件必须保留在 `sites/site-01/public/`。
+- **站点基础页与 canonical（2026-12-26 已上线）**：品牌改为 `Global University Directory`，新增 `/about`、`/privacy`、`/contact`；首页、分类、地区和详情页均补 canonical，sitemap 包含三个基础页。源码 main 提交 `1853f3b`，项目站 gh-pages 部署提交 `e4bfb23`，根仓 main 提交 `4155603`。
 
 ## 仍被账号/凭证卡住的环节
 - AdSense：收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。`bbqddt.github.io` 已完成代码验证并提交审核，后续只需等审核结果、观察 ads.txt 抓取状态；审核通过并创建广告单元后回填 `adSlot`。旧站 `bbqddt.eu.org` 仍为 NXDOMAIN（eu.org 无 A/NS 委派），如需保留该域名需先恢复 DNS/托管；若审核、身份验证或付款弹手机短信，需账号本人接管。
