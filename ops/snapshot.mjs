@@ -63,6 +63,7 @@ function main() {
     `${baseUrl}/privacy`,
     `${baseUrl}/contact`,
     `${baseUrl}/guides`,
+    `${baseUrl}/guides/verify-website`,
     `${baseUrl}/search`,
   ];
   for (const c of taxonomy.categories || []) urls.push(`${baseUrl}/${c.slug}`);

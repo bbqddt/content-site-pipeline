@@ -1,13 +1,14 @@
 {
   "date": "2026-12-26",
   "site": "site-01",
-  "capturedAt": "2026-12-26T05:22:24.306Z",
-  "pageCount": 2825,
+  "capturedAt": "2026-12-26T12:49:27.423Z",
+  "pageCount": 2826,
   "urls": [
     "https://bbqddt.github.io/content-site-pipeline/",
     "https://bbqddt.github.io/content-site-pipeline/about",
     "https://bbqddt.github.io/content-site-pipeline/contact",
     "https://bbqddt.github.io/content-site-pipeline/guides",
+    "https://bbqddt.github.io/content-site-pipeline/guides/verify-website",
     "https://bbqddt.github.io/content-site-pipeline/privacy",
     "https://bbqddt.github.io/content-site-pipeline/regions/australia",
     "https://bbqddt.github.io/content-site-pipeline/regions/australia/australian-capital-territory",
@@ -2831,7 +2832,9 @@
     "https://bbqddt.github.io/content-site-pipeline/university/zane-state-college-us"
   ],
   "diff": {
-    "new": [],
+    "new": [
+      "https://bbqddt.github.io/content-site-pipeline/guides/verify-website"
+    ],
     "removed": []
   },
   "metrics": {
