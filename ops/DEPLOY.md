@@ -3,7 +3,8 @@
 ## 当前状态（2026-12-25）
 - 已部署到 **GitHub Pages 固定托管**：https://bbqddt.github.io/content-site-pipeline/
 - 仓库：`bbqddt/content-site-pipeline`（公开）；`main` 存源码，`gh-pages` 存静态导出包（根目录，带 `.nojekyll`）。
-- 首页/类目/地区/条目/sitemap/robots 公网 200，条目页 CollegeOrUniversity JSON-LD 正常，CSS/JS 资源可达。
+- 首页/类目/地区/条目/指南/搜索/sitemap/robots 公网 200，条目页 CollegeOrUniversity、BreadcrumbList、FAQPage JSON-LD 正常，CSS/JS 资源可达。
+- 2026-12-26 最新提交：项目仓 main `0f757dd`，项目站 gh-pages `3e50828`，根仓 main `3216b83`。
 - 另保留 pinggy 临时隧道做本机预览（见下），约 60 分钟过期、重启即变，非正式地址。
 
 ## 上线前配置（已完成）
@@ -47,7 +48,7 @@
 - **站点基础页与 canonical（2026-12-26 已上线）**：品牌改为 `Global University Directory`，新增 `/about`、`/privacy`、`/contact`；首页、分类、地区和详情页均补 canonical，sitemap 包含三个基础页。源码 main 提交 `1853f3b`，项目站 gh-pages 部署提交 `e4bfb23`，根仓 main 提交 `4155603`。
 - **站内链接与结构化数据（2026-12-26 已上线）**：首页补 `WebSite` JSON-LD，详情页补同地区相关大学链接，地区页补用途说明。源码 main 提交 `ace99d4`，项目站 gh-pages 部署提交 `1f4148f`。
 - **Bing IndexNow（2026-12-26 已提交）**：key `b5b7c9d79f02cbc56d4dc12d03dea062` 已放根域和项目站 public；`ops/submit-indexnow.mjs` 读取 sitemap 批量提交 2761 个 URL，IndexNow 返回 HTTP 200。
-- **省份/州分组与详情页补强（2026-12-26）**：确定性回填 `province`、`domain` 字段，新增地区下省份/州聚合页；详情页补面包屑、FAQPage/BreadcrumbList 结构化数据、同省优先相关大学和官方来源核验说明。`npm run build:export` 生成 2829 个静态页面，sitemap 含 62 个省份/州分组 URL 和 `/guides` 指南页。
+- **省份/州分组、详情页补强与站内搜索（2026-12-26）**：确定性回填 `province`、`domain` 字段，新增地区下省份/州聚合页；详情页补面包屑、FAQPage/BreadcrumbList 结构化数据、同省优先相关大学和官方来源核验说明；新增 `/guides` 指南页和 `/search` 站内检索。`npm run build:export` 生成 2830 个静态页面，sitemap 含 62 个省份/州分组 URL、指南页和搜索页。
 
 ## 仍被账号/凭证卡住的环节
 - AdSense：收款资料显示「我们已获得您的信息」，当前未强制弹手机验证。`bbqddt.github.io` 已完成代码验证并提交审核，后续只需等审核结果、观察 ads.txt 抓取状态；审核通过并创建广告单元后回填 `adSlot`。旧站 `bbqddt.eu.org` 仍为 NXDOMAIN（eu.org 无 A/NS 委派），如需保留该域名需先恢复 DNS/托管；若审核、身份验证或付款弹手机短信，需账号本人接管。
