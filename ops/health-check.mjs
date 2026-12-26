@@ -17,6 +17,7 @@ const checks = [
   { name: "privacy", url: `${project}/privacy` },
   { name: "contact", url: `${project}/contact` },
   { name: "guide", url: `${project}/guides` },
+  { name: "search", url: `${project}/search` },
   { name: "region", url: `${project}/regions/united-states` },
   { name: "province", url: `${project}/regions/united-states/arizona` },
   { name: "sitemap", url: `${project}/sitemap.xml` },

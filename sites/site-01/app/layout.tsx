@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <nav className="footer-nav" aria-label="Site pages">
             <Link href="/about">About</Link>
+            <Link href="/search">Search</Link>
             <Link href="/guides">Guide</Link>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/contact">Contact</Link>

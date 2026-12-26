@@ -29,4 +29,4 @@
 - 定时：cron 每天固定时间跑 `daily-snapshot.sh`，每天多次跑 `health-check.mjs`；当前 VM 的 cron 守护进程无 pid 目录权限，已用 tmux 会话 `contentsite-monitor` 跑 `monitor-loop.sh`。VM 重启后可重新执行：`tmux new-session -d -s contentsite-monitor -c /home/user/contentsites/ops '/home/user/contentsites/ops/monitor-loop.sh'`。指标和收入采集脚本就绪后回填快照。
 
 ## 快照口径
-页面清单与 `sitemap.xml` 同源：首页 + 类目页 + 条目页。新增 / 移除以上一次快照为基准做 diff。
+页面清单与 `sitemap.xml` 同源：首页 + 基础页 + 指南页 + 类目页 + 地区页 + 州/省份分组页 + 条目页。新增 / 移除以上一次快照为基准做 diff。
