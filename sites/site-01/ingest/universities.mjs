@@ -45,6 +45,8 @@ export function normalize(raw, country, today, sourceName, sourceApi, category) 
     slug,
     category,
     region: country,
+    province: province || undefined,
+    domain: domains[0] || undefined,
     title: raw.name,
     summary,
     sourceName,

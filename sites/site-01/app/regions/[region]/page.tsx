@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { getTaxonomy, getRegionBySlug, getItemsByRegion, itemUrl } from "@/lib/data";
+import {
+  getTaxonomy,
+  getRegionBySlug,
+  getItemsByRegion,
+  getProvincesByRegion,
+  getProvinceName,
+  itemUrl,
+} from "@/lib/data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -29,6 +36,8 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   if (!region) notFound();
 
   const items = getItemsByRegion(region.name);
+  const provinces = getProvincesByRegion(region.name);
+  const ungrouped = items.filter((item) => !getProvinceName(item));
 
   return (
     <>
@@ -36,9 +45,29 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
       <p>
         Browse {items.length} public university records in {region.name}. Each
         entry links to the official institution website; confirm admissions,
-        programs, and contact details directly on the official site.
+        programs, tuition, and contact details directly on the official site.
       </p>
       <p className="meta">{items.length} entries</p>
+
+      {provinces.length > 0 && (
+        <>
+          <h2>By state or province</h2>
+          <div className="grid">
+            {provinces.map((province) => (
+              <Link
+                key={province.slug}
+                href={`/regions/${region.slug}/${province.slug}`}
+                className="card"
+              >
+                <h2>{province.name}</h2>
+                <p>{province.count} universities</p>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+
+      <h2 style={{ marginTop: 32 }}>All entries</h2>
       <ul className="entry-list">
         {items.map((item) => (
           <li key={item.slug}>
@@ -46,9 +75,19 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               <h2>{item.title}</h2>
             </Link>
             <p>{item.summary}</p>
+            {getProvinceName(item) && (
+              <p className="meta">{getProvinceName(item)}, {region.name}</p>
+            )}
           </li>
         ))}
       </ul>
+
+      {ungrouped.length > 0 && (
+        <p className="meta">
+          {ungrouped.length} entries do not include a state or province in the
+          public source record.
+        </p>
+      )}
     </>
   );
 }

@@ -4,6 +4,8 @@ import {
   getItem,
   getCategory,
   getTaxonomy,
+  getProvinceName,
+  slugifyProvince,
   itemUrl,
 } from "@/lib/data";
 import AdSlot from "@/components/AdSlot";
@@ -44,17 +46,74 @@ export default async function EntryPage({
   const region = regions.find((r) => r.name === item.region);
   const base = site.baseUrl.replace(/\/$/, "");
   const ad = getAdConfig();
-  const related = getItems()
-    .filter((entry) => entry.region === item.region && entry.slug !== item.slug)
-    .slice(0, 6);
+  const provinceName = getProvinceName(item);
+  const provinceSlug = provinceName ? slugifyProvince(provinceName) : "";
+  const sameProvince = getItems().filter(
+    (entry) =>
+      entry.region === item.region &&
+      slugifyProvince(getProvinceName(entry)) === provinceSlug &&
+      entry.slug !== item.slug,
+  );
+  const otherRegionEntries = getItems().filter(
+    (entry) =>
+      entry.region === item.region &&
+      slugifyProvince(getProvinceName(entry)) !== provinceSlug &&
+      entry.slug !== item.slug,
+  );
+  const related = [...sameProvince, ...otherRegionEntries].slice(0, 6);
 
+  const institutionUrl = `${base}${itemUrl(item)}`;
   const ld = {
     "@context": "https://schema.org",
     "@type": "CollegeOrUniversity",
     name: item.title,
-    url: `${base}${itemUrl(item)}`,
-    address: { "@type": "PostalAddress", addressCountry: item.region },
+    url: institutionUrl,
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: item.region,
+      ...(provinceName ? { addressRegion: provinceName } : {}),
+    },
     sameAs: item.sourceUrl,
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      { "@type": "ListItem", position: 2, name: category?.name ?? item.category, item: `${base}/${item.category}` },
+      { "@type": "ListItem", position: 3, name: region?.name ?? item.region, item: region ? `${base}/regions/${region.slug}` : institutionUrl },
+      { "@type": "ListItem", position: 4, name: item.title, item: institutionUrl },
+    ],
+  };
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `Where is ${item.title} listed?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `${item.title} is listed in ${provinceName ? `${provinceName}, ` : ""}${item.region}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `What website does this entry list for ${item.title}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `The public source record links to ${item.sourceUrl}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: `Does this directory verify admissions, tuition, or program details for ${item.title}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. This page preserves the source link and public directory record; check the official website for current admissions, programs, tuition, deadlines, and contact details.",
+        },
+      },
+    ],
   };
 
   return (
@@ -63,12 +122,29 @@ export default async function EntryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
+      />
       <p className="meta">
+        <Link href="/">Home</Link> ·{" "}
         <Link href={`/${item.category}`}>{category?.name ?? item.category}</Link>
         {region && (
           <>
             {" · "}
             <Link href={`/regions/${region.slug}`}>{region.name}</Link>
+          </>
+        )}
+        {provinceName && region && (
+          <>
+            {" · "}
+            <Link href={`/regions/${region.slug}/${provinceSlug}`}>
+              {provinceName}
+            </Link>
           </>
         )}
       </p>
@@ -82,6 +158,38 @@ export default async function EntryPage({
         </section>
       ))}
 
+      <section className="body-section">
+        <h2>About this entry</h2>
+        <p>
+          {item.title} appears in this public directory under {item.region}
+          {provinceName ? `, ${provinceName}` : ""}. The record keeps the
+          institution’s official source link and domain; this page does not
+          replace the university’s own website for admissions or program
+          questions.
+        </p>
+      </section>
+
+      <section className="body-section">
+        <h2>Questions about this university</h2>
+        <dl>
+          <dt>Where is {item.title} listed?</dt>
+          <dd>{item.title} is listed in {provinceName ? `${provinceName}, ` : ""}{item.region}.</dd>
+          <dt>What website does this entry list?</dt>
+          <dd>
+            The public source record links to{" "}
+            <a href={item.sourceUrl} rel="nofollow noopener noreferrer">
+              {item.sourceUrl}
+            </a>
+            .
+          </dd>
+          <dt>Does this page verify admissions, tuition, or programs?</dt>
+          <dd>
+            No. Check the official website for current admissions, programs,
+            tuition, deadlines, and contact details.
+          </dd>
+        </dl>
+      </section>
+
       <AdSlot adClient={ad.adClient} adSlot={ad.adSlot} />
 
       <p className="meta">
@@ -94,7 +202,9 @@ export default async function EntryPage({
 
       {related.length > 0 && (
         <section className="body-section">
-          <h2>Other universities in {item.region}</h2>
+          <h2>
+            Other universities in {provinceName ? `${provinceName}, ` : ""}{item.region}
+          </h2>
           <ul className="entry-list">
             {related.map((entry) => (
               <li key={entry.slug}>

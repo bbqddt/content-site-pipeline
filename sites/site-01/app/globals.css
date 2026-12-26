@@ -127,3 +127,17 @@ section.body-section {
 section.body-section h2 {
   font-size: 18px;
 }
+
+dl {
+  margin: 0;
+}
+
+dt {
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+dd {
+  margin: 4px 0 0;
+  color: var(--text);
+}

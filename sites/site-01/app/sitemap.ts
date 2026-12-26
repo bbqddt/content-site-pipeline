@@ -1,4 +1,4 @@
-import { getTaxonomy, getItems, itemUrl } from "@/lib/data";
+import { getTaxonomy, getItems, getProvincesByRegion, itemUrl } from "@/lib/data";
 import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
@@ -18,10 +18,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/${c.slug}`,
       lastModified: new Date(),
     })),
-    ...regions.map((r) => ({
-      url: `${base}/regions/${r.slug}`,
-      lastModified: new Date(),
-    })),
+    ...regions.flatMap((r) => [
+      {
+        url: `${base}/regions/${r.slug}`,
+        lastModified: new Date(),
+      },
+      ...getProvincesByRegion(r.name).map((p) => ({
+        url: `${base}/regions/${r.slug}/${p.slug}`,
+        lastModified: new Date(),
+      })),
+    ]),
     ...items.map((i) => ({
       url: `${base}${itemUrl(i)}`,
       lastModified: new Date(i.updatedAt),
