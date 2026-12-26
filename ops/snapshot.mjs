@@ -44,14 +44,41 @@ function main() {
   const items = readJsonSafe(path.join(dataDir, "items.json"), []);
 
   // 1. 页面清单（与 sitemap.xml 同源）
+  const slugify = (value) =>
+    String(value)
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  const provinceOf = (item) => {
+    if (item.province) return item.province;
+    const location = item.sections?.find((s) => s.heading === "Location")?.body || "";
+    const match = location.match(/Province\/State: ([^.]+)\./);
+    return match?.[1]?.trim() || "";
+  };
+
   const urls = [
     `${baseUrl}/`,
     `${baseUrl}/about`,
     `${baseUrl}/privacy`,
     `${baseUrl}/contact`,
+    `${baseUrl}/guides`,
   ];
   for (const c of taxonomy.categories || []) urls.push(`${baseUrl}/${c.slug}`);
-  for (const r of taxonomy.regions || []) urls.push(`${baseUrl}/regions/${r.slug}`);
+  for (const r of taxonomy.regions || []) {
+    urls.push(`${baseUrl}/regions/${r.slug}`);
+    const provinceNames = [
+      ...new Set(
+        items
+          .filter((i) => i.region === r.name)
+          .map(provinceOf)
+          .filter(Boolean),
+      ),
+    ];
+    for (const province of provinceNames) {
+      urls.push(`${baseUrl}/regions/${r.slug}/${slugify(province)}`);
+    }
+  }
   for (const i of items) urls.push(`${baseUrl}/${i.category}/${i.slug}`);
   const urlSet = new Set(urls);
 

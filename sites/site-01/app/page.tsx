@@ -46,6 +46,13 @@ export default function HomePage() {
         ))}
       </div>
 
+      <h2 style={{ marginTop: 32 }}>Directory guide</h2>
+      <p>
+        Learn how to browse by country, verify an official university website,
+        and compare public directory entries.{" "}
+        <Link href="/guides">Read the university directory guide</Link>.
+      </p>
+
       <h2 style={{ marginTop: 32 }}>Latest entries</h2>
       <ul className="entry-list">
         {items.slice(0, 20).map((item) => (

@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const pages: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified: new Date() },
-    ...["/about", "/privacy", "/contact"].map((path) => ({
+    ...["/about", "/privacy", "/contact", "/guides"].map((path) => ({
       url: `${base}${path}`,
       lastModified: new Date(),
     })),
