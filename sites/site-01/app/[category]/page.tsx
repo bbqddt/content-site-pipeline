@@ -15,9 +15,10 @@ export async function generateMetadata({
   const { category: slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
+  const count = getItemsByCategory(slug).length;
   return {
-    title: category.name,
-    description: category.description,
+    title: `${category.name} Directory`,
+    description: `Browse ${count} ${category.name.toLowerCase()} entries in the United States, Canada, United Kingdom, and Australia, with official website links.`,
     alternates: { canonical: `/${category.slug}` },
   };
 }
