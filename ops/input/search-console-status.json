@@ -1,5 +1,10 @@
 {
-  "checkedAt": "2026-12-26T21:28:00+08:00",
+  "checkedAt": "2026-12-27T11:08:00+08:00",
+  "lastConsoleRecheck": {
+    "checkedAt": "2026-12-27T11:08:00+08:00",
+    "reachable": false,
+    "observed": "Cloud VM 访问 search.google.com 返回 Envoy 503 / ERR_EMPTY_RESPONSE；本轮未重新读取 GSC 后台收录与 sitemap 状态，旧后台结果保留。"
+  },
   "resource": {
     "url": "https://bbqddt.github.io/content-site-pipeline/",
     "verified": true,

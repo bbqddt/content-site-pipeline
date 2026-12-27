@@ -1,5 +1,10 @@
 {
-  "checkedAt": "2026-12-26T21:28:00+08:00",
+  "checkedAt": "2026-12-27T11:08:00+08:00",
+  "lastConsoleRecheck": {
+    "checkedAt": "2026-12-27T11:08:00+08:00",
+    "reachable": false,
+    "observed": "Cloud VM 访问 adsense.google.com 与 search.google.com 返回 Envoy 503 / ERR_EMPTY_RESPONSE；未重新读取到后台审核状态，旧结果保留，未臆造新状态。"
+  },
   "account": {
     "email": "bbqddt2@gmail.com",
     "publisherId": "pub-1032269269769807",
