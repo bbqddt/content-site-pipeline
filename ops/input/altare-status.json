@@ -69,7 +69,7 @@
           "access": "write"
         }
       ],
-      "note": "Hello world edge function used to verify the free function surface is not phone-gated; KV/U3/queue bindings are provisioned for later edge use. Public GET returned HTTP 200."
+      "note": "Hello world edge function used to verify the free function surface is not phone-gated; KV/U3/queue bindings are provisioned for later edge use. Public GET returned HTTP 200; KV put/get, U3 upload/download, and queue send/peek all succeeded on 2026-12-27."
     }
   ],
   "storage": {
@@ -77,8 +77,9 @@
       {
         "id": "ns_2f038f16b2d3a569238d",
         "name": "contentsite-cache",
-        "keys": 0,
-        "bytes": 0,
+        "keys": 1,
+        "bytes": 88,
+        "verified": "KV put/get 成功；测试 key=health，TTL 到 2027-01-03。",
         "createdAt": "2026-12-27T03:04:03.984Z"
       }
     ],
@@ -91,8 +92,9 @@
         "endpoint": "https://u3.altare.global",
         "public": false,
         "publicUrl": null,
-        "bytes": 0,
-        "objects": 0,
+        "bytes": 88,
+        "objects": 1,
+        "verified": "U3 put/get 成功；测试对象 status.json，bucket 保持私有。",
         "createdAt": "2026-12-27T03:05:04.851Z"
       }
     ],
@@ -106,8 +108,9 @@
         "visibilityTimeout": 30,
         "maxAttempts": 5,
         "retentionSeconds": 345600,
-        "messages": 0,
-        "bytes": 0,
+        "messages": 1,
+        "bytes": 70,
+        "verified": "Queue send/peek 成功；消息 id=01a2b59d524ae289001db1，尚未被函数消费。",
         "endpoint": "https://kv-us.altare.global/v1/queues/q_2ffdb3c76659c3cf91ad"
       }
     ]
