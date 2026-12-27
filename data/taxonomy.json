@@ -1,0 +1,32 @@
+{
+  "site": {
+    "name": "Global University Directory",
+    "tagline": "Free public directory of universities in the United States, Canada, United Kingdom, and Australia.",
+    "baseUrl": "https://bbqddt.github.io/content-site-pipeline"
+  },
+  "categories": [
+    {
+      "slug": "university",
+      "name": "University",
+      "description": "Browse university entries grouped by destination country, with links to each institution's official website."
+    }
+  ],
+  "regions": [
+    {
+      "slug": "united-states",
+      "name": "United States"
+    },
+    {
+      "slug": "canada",
+      "name": "Canada"
+    },
+    {
+      "slug": "united-kingdom",
+      "name": "United Kingdom"
+    },
+    {
+      "slug": "australia",
+      "name": "Australia"
+    }
+  ]
+}
