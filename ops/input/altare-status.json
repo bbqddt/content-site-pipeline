@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T21:26:00+08:00",
+  "checkedAt": "2026-12-27T11:06:50+08:00",
   "account": {
     "username": "bbqddt",
     "email": "bbqddt2@gmail.com",
@@ -43,16 +43,74 @@
   "functions": [
     {
       "name": "gate-check",
+      "id": "3acc0f12dd3589641939",
       "status": "live",
       "address": "https://gate-check.go.altare.global",
-      "note": "Hello world edge function used to verify the free function surface is not phone-gated；2026-12-26 复测公网 GET HTTP 200。"
+      "bindings": [
+        {
+          "name": "CACHE",
+          "kind": "kv",
+          "resourceId": "ns_2f038f16b2d3a569238d",
+          "resourceName": "contentsite-cache",
+          "access": "write"
+        },
+        {
+          "name": "FILES",
+          "kind": "u3",
+          "resourceId": "699e49841e20bd20580c",
+          "resourceName": "contentsite-assets",
+          "access": "read"
+        },
+        {
+          "name": "JOBS",
+          "kind": "queue",
+          "resourceId": "q_2ffdb3c76659c3cf91ad",
+          "resourceName": "contentsite-jobs",
+          "access": "write"
+        }
+      ],
+      "note": "Hello world edge function used to verify the free function surface is not phone-gated; KV/U3/queue bindings are provisioned for later edge use. Public GET returned HTTP 200."
     }
   ],
   "storage": {
-    "kvNamespaces": 0,
-    "u3Buckets": 0,
+    "kvNamespaces": [
+      {
+        "id": "ns_2f038f16b2d3a569238d",
+        "name": "contentsite-cache",
+        "keys": 0,
+        "bytes": 0,
+        "createdAt": "2026-12-27T03:04:03.984Z"
+      }
+    ],
+    "u3Buckets": [
+      {
+        "id": "699e49841e20bd20580c",
+        "name": "contentsite-assets",
+        "location": "us",
+        "locationName": "United States",
+        "endpoint": "https://u3.altare.global",
+        "public": false,
+        "publicUrl": null,
+        "bytes": 0,
+        "objects": 0,
+        "createdAt": "2026-12-27T03:05:04.851Z"
+      }
+    ],
     "databases": 0,
-    "queues": 0
+    "queues": [
+      {
+        "id": "q_2ffdb3c76659c3cf91ad",
+        "name": "contentsite-jobs",
+        "region": "us",
+        "regionName": "United States",
+        "visibilityTimeout": 30,
+        "maxAttempts": 5,
+        "retentionSeconds": 345600,
+        "messages": 0,
+        "bytes": 0,
+        "endpoint": "https://kv-us.altare.global/v1/queues/q_2ffdb3c76659c3cf91ad"
+      }
+    ]
   },
   "ai": {
     "baseUrl": "https://inference.altare.global/v1",
@@ -88,9 +146,10 @@
   },
   "workstationQueue": {
     "inQueue": true,
-    "position": 1212,
-    "total": 1217,
-    "plan": "free"
+    "position": 1213,
+    "total": 1393,
+    "plan": "free",
+    "seatsLeft": 0
   },
   "mobileVerification": {
     "consoleUrl": "https://console.altare.gg/verify-phone",
@@ -105,7 +164,7 @@
   "wallet": {
     "bolts": 63.33,
     "inviteBolts": 0,
-    "recentIn": "+13.33 daily reward",
+    "recentIn": "+13.33 daily reward on 2026-12-26",
     "recentOut": 0,
     "transferEnabled": false,
     "storeBlocked": {
@@ -120,7 +179,7 @@
       "todayBolts": 13.33,
       "streakDays": 1,
       "nextRewardBolts": 14,
-      "nextRewardEta": "约 10h33m 后"
+      "nextRewardEta": "2026-12-27 已到可复查窗口；CLI/后台实测后回填"
     },
     "afk": {
       "baseBoltsPerMinute": 0.04,

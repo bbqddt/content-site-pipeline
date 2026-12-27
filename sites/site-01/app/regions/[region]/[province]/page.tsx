@@ -49,12 +49,76 @@ export default async function ProvincePage({
   const otherProvinces = getProvincesByRegion(region.name).filter(
     (entry) => entry.slug !== province.slug,
   );
+  const { site } = getTaxonomy();
+  const base = site.baseUrl.replace(/\/$/, "");
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: region.name,
+        item: `${base}/regions/${region.slug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: province.name,
+        item: `${base}/regions/${region.slug}/${province.slug}`,
+      },
+    ],
+  };
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Universities in ${province.name}, ${region.name}`,
+    url: `${base}/regions/${region.slug}/${province.slug}`,
+    description: `Directory of ${province.count} university records in ${province.name}, ${region.name}.`,
+    numberOfItems: province.count,
+  };
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `How many universities are listed in ${province.name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `This directory lists ${province.count} university records in ${province.name}, ${region.name}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What should I verify before contacting an institution?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Confirm the official institution name, location, domain, and contact page on the official website before asking about admissions, programs, or tuition.",
+        },
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
+      />
       <p className="meta">
         <Link href="/">Home</Link> ·{" "}
-        <Link href={`/regions/${region.slug}`}>{region.name}</Link>
+        <Link href={`/regions/${region.slug}`}>{region.name}</Link> ·{" "}
+        {province.name}
       </p>
       <h1>Universities in {province.name}, {region.name}</h1>
       <p>

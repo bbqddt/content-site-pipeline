@@ -35,13 +35,82 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   const region = getRegionBySlug(slug);
   if (!region) notFound();
 
+  const { site } = getTaxonomy();
+  const base = site.baseUrl.replace(/\/$/, "");
   const items = getItemsByRegion(region.name);
   const provinces = getProvincesByRegion(region.name);
   const ungrouped = items.filter((item) => !getProvinceName(item));
   const largestProvince = [...provinces].sort((a, b) => b.count - a.count)[0];
 
+  const collection = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Universities in ${region.name}`,
+    url: `${base}/regions/${region.slug}`,
+    description: `Directory of ${items.length} university records in ${region.name}, with links to official institution websites.`,
+    numberOfItems: items.length,
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: region.name,
+        item: `${base}/regions/${region.slug}`,
+      },
+    ],
+  };
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: `How many universities are listed for ${region.name}?`,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `This directory currently lists ${items.length} university records in ${region.name}.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What does each directory entry include?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Each entry includes the institution name, listed country or state/province, official domain, and a link to the institution's public source website.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Does this page verify admissions, tuition, or program details?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. The directory preserves public reference records and source links; admissions, deadlines, programs, tuition, and contact details must be confirmed on the official institution website.",
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
+      />
+      <p className="meta">
+        <Link href="/">Home</Link> · {region.name}
+      </p>
       <h1>{region.name}</h1>
       <p>
         Browse {items.length} public university records in {region.name}. Each
